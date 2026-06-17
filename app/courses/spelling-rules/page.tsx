@@ -202,8 +202,20 @@ export default function SpellingPage() {
       </SectionWrapper>
 
       {/* Pillars Section */}
-      <SectionWrapper className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionWrapper className="relative py-20 bg-white overflow-hidden">
+        {/* Peeking Giraffe Mascot - coming from the left outer screen */}
+        <div className="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none select-none z-10">
+          <MascotImage
+            src="/mascots/Giraffe Nodding.lottie"
+            alt="Gracie the Giraffe nodding"
+            width={180}
+            height={260}
+            animation="none"
+            className="-translate-x-[20%] transform-gpu"
+          />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="font-sniglet font-bold text-3xl text-brand-green mb-3">
               What we learn in this course

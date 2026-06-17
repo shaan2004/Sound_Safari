@@ -1,0 +1,92 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { articles } from '@/lib/blogData';
+
+const categoryConfig: Record<string, { label: string; emoji: string; pill: string }> = {
+  phonics: { label: 'Phonics & Reading', emoji: '📚', pill: 'category-pill category-pill-phonics' },
+  spelling: { label: 'Spelling Help', emoji: '✏️', pill: 'category-pill category-pill-spelling' },
+  speaking: { label: 'Speaking Confidence', emoji: '🎤', pill: 'category-pill category-pill-speaking' },
+};
+
+export default function RecentBlogs() {
+  // Get the 3 most recent articles by publishDate
+  const recentArticles = [...articles]
+    .sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime())
+    .slice(0, 3);
+
+  return (
+    <section className="py-20 bg-[#6B4226] relative overflow-hidden">
+      {/* Subtle texture */}
+      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIvPjwvc3ZnPg==')] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <h2 className="font-sniglet font-bold text-3xl sm:text-4xl text-white mb-4">
+            From Our <span className="text-brand-gold">Safari Journal</span> 📝
+          </h2>
+          <p className="font-inter text-white/80 text-sm sm:text-base leading-relaxed">
+            Expert tips and guides for parents — helping your child read, spell, and speak with confidence.
+          </p>
+        </div>
+
+        {/* Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {recentArticles.map((article) => {
+            const config = categoryConfig[article.category];
+            const barColor =
+              article.category === 'phonics'
+                ? 'bg-brand-navy'
+                : article.category === 'spelling'
+                ? 'bg-brand-green'
+                : 'bg-brand-orange';
+
+            return (
+              <article
+                key={article.slug}
+                className="bg-white/10 backdrop-blur-sm rounded-3xl border border-white/10 shadow-lg hover:shadow-2xl hover:bg-white/15 transition-all duration-300 flex flex-col overflow-hidden group"
+              >
+                {/* Colored top bar */}
+                <div className={`h-2 w-full ${barColor}`} />
+                <div className="p-5 sm:p-6 flex flex-col flex-grow">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="text-[10px] sm:text-xs font-inter font-semibold text-white/70 bg-white/10 px-2 py-1 rounded-full">
+                      {config.emoji} {config.label}
+                    </span>
+                    <span className="font-inter text-[10px] sm:text-xs text-white/50">{article.readTime} min</span>
+                  </div>
+                  <h3 className="font-sniglet font-bold text-sm sm:text-lg text-white mb-2 sm:mb-3 leading-snug group-hover:text-brand-gold transition-colors">
+                    {article.title}
+                  </h3>
+                  <p className="font-inter text-white/70 text-[10px] sm:text-sm leading-relaxed mb-4 sm:mb-6 flex-grow line-clamp-2">
+                    {article.metaDescription}
+                  </p>
+                  <div className="mt-auto pt-3 sm:pt-4 border-t border-white/10">
+                    <Link
+                      href={`/blog/${article.slug}`}
+                      className="font-inter font-semibold text-xs sm:text-sm text-brand-gold hover:text-white hover:underline transition-colors"
+                    >
+                      Read Article →
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* View All Link */}
+        <div className="text-center">
+          <Link
+            href="/blog"
+            className="inline-block bg-brand-gold text-brand-navy font-inter font-bold text-sm sm:text-base px-8 py-3 rounded-full hover:bg-white transition-colors shadow-lg hover:shadow-xl"
+          >
+            View All Articles →
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

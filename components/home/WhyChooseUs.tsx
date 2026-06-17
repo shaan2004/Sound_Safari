@@ -9,26 +9,26 @@ export default function WhyChooseUs() {
     {
       title: 'Personalised Placement',
       description: 'We assess your child through a live 1-on-1 placement session. This ensures they start at the perfect level for their abilities.',
-      icon: <Target className="w-8 h-8 text-brand-navy" />,
-      bg: 'bg-blue-50',
+      icon: <Target className="w-8 h-8 text-white" />,
+      bg: 'bg-brand-navy',
     },
     {
       title: 'Expert Safari Coaches',
       description: 'Our certified educators are specialists in child linguistics and interactive teaching, ensuring high engagement throughout the lesson.',
-      icon: <Users className="w-8 h-8 text-brand-green" />,
-      bg: 'bg-green-50',
+      icon: <Users className="w-8 h-8 text-white" />,
+      bg: 'bg-brand-green',
     },
     {
       title: 'Live 1-on-1 Google Meet',
       description: 'Classes are conducted live with no pre-recorded videos. Your child receives the full attention they need to speak and learn confidently.',
-      icon: <Video className="w-8 h-8 text-brand-orange" />,
-      bg: 'bg-orange-50',
+      icon: <Video className="w-8 h-8 text-white" />,
+      bg: 'bg-brand-orange',
     },
     {
       title: 'Proven Progress & Results',
       description: 'We track every milestone. Over 92% of parents report visible improvements in school reading and public speaking within 12 weeks.',
-      icon: <Award className="w-8 h-8 text-brand-gold" />,
-      bg: 'bg-yellow-50',
+      icon: <Award className="w-8 h-8 text-white" />,
+      bg: 'bg-brand-gold',
     },
   ];
 
@@ -80,19 +80,19 @@ export default function WhyChooseUs() {
           </div>
 
           {/* Right Column: 4-feature grid */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-6">
             {features.map((feat, index) => (
               <div
                 key={index}
-                className="bg-white p-6 rounded-2xl border border-gray-100 shadow-md hover:shadow-xl hover:border-brand-navy/10 transition-all duration-300"
+                className={`${feat.bg} p-3 sm:p-6 rounded-2xl border border-white/10 shadow-md hover:shadow-xl hover:scale-[1.02] transition-all duration-300`}
               >
-                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-5 ${feat.bg}`}>
+                <div className="w-9 h-9 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center mb-3 sm:mb-5 bg-white/20 backdrop-blur-sm [&>svg]:w-5 [&>svg]:h-5 sm:[&>svg]:w-8 sm:[&>svg]:h-8">
                   {feat.icon}
                 </div>
-                <h3 className="font-sniglet font-bold text-lg text-brand-navy mb-3">
+                <h3 className="font-sniglet font-bold text-xs sm:text-lg text-white mb-1 sm:mb-3">
                   {feat.title}
                 </h3>
-                <p className="font-inter text-gray-600 text-sm leading-relaxed">
+                <p className="font-inter text-white/85 text-[10px] sm:text-sm leading-relaxed">
                   {feat.description}
                 </p>
               </div>

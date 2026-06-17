@@ -20,18 +20,16 @@ export default function AboutPage() {
   ]);
 
   const values = [
-    { title: 'Excellence', icon: <Award className="w-6 h-6 text-brand-navy" />, desc: 'We deliver structured, premium quality curriculum guided by experts.' },
-    { title: 'Personalisation', icon: <Compass className="w-6 h-6 text-brand-green" />, desc: 'Every class is 1-on-1, letting each child learn at their unique pace.' },
-    { title: 'Trust', icon: <Shield className="w-6 h-6 text-brand-orange" />, desc: 'Transparent parents updates, flexible makeups, and safe environments.' },
-    { title: 'Courage', icon: <Zap className="w-6 h-6 text-brand-red" />, desc: 'We help kids conquer Stage Fear and speak up with bravery.' },
-    { title: 'Growth', icon: <Sparkles className="w-6 h-6 text-brand-gold" />, desc: 'We foster continuous milestones, celebrating every small word victory.' },
-    { title: 'Joy', icon: <Smile className="w-6 h-6 text-brand-brown" />, desc: 'Learning should be an adventure filled with laughter and mascot quests.' },
+    { title: 'Excellence', icon: <Award className="w-6 h-6 text-white" />, desc: 'We deliver structured, premium quality curriculum guided by experts.', bg: 'bg-brand-navy' },
+    { title: 'Personalisation', icon: <Compass className="w-6 h-6 text-white" />, desc: 'Every class is 1-on-1, letting each child learn at their unique pace.', bg: 'bg-brand-green' },
+    { title: 'Trust', icon: <Shield className="w-6 h-6 text-white" />, desc: 'Transparent parents updates, flexible makeups, and safe environments.', bg: 'bg-brand-orange' },
+    { title: 'Courage', icon: <Zap className="w-6 h-6 text-white" />, desc: 'We help kids conquer Stage Fear and speak up with bravery.', bg: 'bg-[#FF2D2D]' },
+    { title: 'Growth', icon: <Sparkles className="w-6 h-6 text-white" />, desc: 'We foster continuous milestones, celebrating every small word victory.', bg: 'bg-brand-gold' },
+    { title: 'Joy', icon: <Smile className="w-6 h-6 text-white" />, desc: 'Learning should be an adventure filled with laughter and mascot quests.', bg: 'bg-[#6B4226]' },
   ];
 
   const certifications = [
-    { name: 'Global ISO 9001:2015 Educational Standard', year: '2024' },
-    { name: 'Certified Phonics Training Affiliation (UK)', year: '2023' },
-    { name: 'South India Public Speaking Mentor Guild Award', year: '2025' },
+    { name: 'MSME Registered Enterprise', year: '2024' },
   ];
 
   return (
@@ -130,27 +128,40 @@ export default function AboutPage() {
             <p className="font-inter text-gray-600 text-sm sm:text-base">The compass that guides how we write courses, train coaches, and support parents.</p>
           </div>
 
+          {/* Mobile: Tiger pledge between title and cards */}
+          <div className="lg:hidden flex justify-center mb-8">
+            <div className="relative p-2 bg-brand-bg rounded-3xl border border-gray-150 shadow-sm max-w-xs w-full overflow-hidden">
+              <Image
+                src="/mascots/tiger_pledge.png"
+                alt="Sound Safari Academy Tiger Pledge"
+                width={600}
+                height={800}
+                className="w-full h-auto object-contain rounded-2xl"
+              />
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Values cards left */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="lg:col-span-7 grid grid-cols-2 gap-3 sm:gap-6">
               {values.map((v, i) => (
                 <div
                   key={i}
-                  className="bg-brand-bg/40 p-5 rounded-2xl border border-brand-navy/5 flex gap-4 items-start hover:bg-white hover:shadow-lg transition-all duration-300"
+                  className={`${v.bg} p-3 sm:p-5 rounded-2xl border border-white/10 flex gap-2 sm:gap-4 items-start hover:shadow-lg hover:scale-[1.02] transition-all duration-300`}
                 >
-                  <div className="p-3 bg-white rounded-xl shadow-sm shrink-0 border border-brand-navy/5">
+                  <div className="p-2 sm:p-3 bg-white/20 rounded-lg sm:rounded-xl shrink-0 backdrop-blur-sm [&>svg]:w-4 [&>svg]:h-4 sm:[&>svg]:w-6 sm:[&>svg]:h-6">
                     {v.icon}
                   </div>
                   <div>
-                    <h3 className="font-sniglet font-bold text-base text-brand-navy mb-1">{v.title}</h3>
-                    <p className="font-inter text-gray-600 text-xs sm:text-sm leading-relaxed">{v.desc}</p>
+                    <h3 className="font-sniglet font-bold text-xs sm:text-base text-white mb-0.5 sm:mb-1">{v.title}</h3>
+                    <p className="font-inter text-white/85 text-[10px] sm:text-sm leading-relaxed">{v.desc}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Pledge image right */}
-            <div className="lg:col-span-5 flex justify-center">
+            {/* Desktop: Pledge image right */}
+            <div className="hidden lg:flex lg:col-span-5 justify-center">
               <div className="relative p-2 bg-brand-bg rounded-3xl border border-gray-150 shadow-sm max-w-md w-full overflow-hidden hover:shadow-md transition-shadow">
                 <Image
                   src="/mascots/tiger_pledge.png"
@@ -165,12 +176,28 @@ export default function AboutPage() {
         </div>
       </SectionWrapper>
 
-      {/* Certifications & Standards Grid */}
+      {/* Certifications & Standards */}
       <SectionWrapper className="py-20 bg-brand-bg border-t border-brand-brown/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Lottie Animation Left */}
-            <div className="lg:col-span-5 flex justify-center">
+            {/* Title + cert card — shown first on mobile */}
+            <div className="lg:col-span-7 space-y-6 order-1">
+              <div className="text-center lg:text-left">
+                <h2 className="font-sniglet font-bold text-3xl text-brand-navy mb-3">Certifications & Standards</h2>
+                <p className="font-inter text-gray-600 text-sm">We maintain strict pedagogical quality, safety guidelines, and speech criteria.</p>
+              </div>
+
+              <div className="flex justify-center lg:justify-start">
+                <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-center items-center text-center hover:scale-105 transition-transform duration-200 max-w-xs w-full">
+                  <span className="text-3xl mb-3">🏆</span>
+                  <h3 className="font-sniglet font-bold text-sm text-brand-navy leading-snug">MSME Registered Enterprise</h3>
+                  <span className="text-[11px] text-gray-400 font-inter mt-2">Certified in 2024</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Lottie Animation — shown after title on mobile */}
+            <div className="lg:col-span-5 flex justify-center order-2">
               <div className="relative">
                 <div className="absolute inset-0 bg-brand-orange/10 rounded-full blur-2xl" />
                 <MascotImage
@@ -180,27 +207,6 @@ export default function AboutPage() {
                   height={340}
                   className="relative z-10 filter drop-shadow-xl"
                 />
-              </div>
-            </div>
-
-            {/* Certifications list right */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="text-center lg:text-left">
-                <h2 className="font-sniglet font-bold text-3xl text-brand-navy mb-3">Certifications & Standards</h2>
-                <p className="font-inter text-gray-600 text-sm">We maintain strict pedagogical quality, safety guidelines, and speech criteria.</p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {certifications.map((cert, index) => (
-                  <div
-                    key={index}
-                    className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-center items-center text-center hover:scale-105 transition-transform duration-200"
-                  >
-                    <span className="text-3xl mb-3">🏆</span>
-                    <h3 className="font-sniglet font-bold text-xs sm:text-sm text-brand-navy leading-snug">{cert.name}</h3>
-                    <span className="text-[11px] text-gray-400 font-inter mt-2">Certified in {cert.year}</span>
-                  </div>
-                ))}
               </div>
             </div>
           </div>

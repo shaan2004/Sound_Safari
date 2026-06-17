@@ -5,6 +5,7 @@ import ProgramsGrid from '@/components/home/ProgramsGrid';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import OurMethod from '@/components/home/OurMethod';
 import Testimonials from '@/components/home/Testimonials';
+import RecentBlogs from '@/components/home/RecentBlogs';
 import FAQSection from '@/components/home/FAQSection';
 import BottomCTA from '@/components/home/BottomCTA';
 import SectionWrapper from '@/components/common/SectionWrapper';
@@ -88,6 +89,11 @@ export default function Home() {
       {/* Testimonials Section */}
       <SectionWrapper id="testimonials-section" ariaLabelledby="testimonials-heading">
         <Testimonials />
+      </SectionWrapper>
+
+      {/* Recent Blogs Section */}
+      <SectionWrapper id="blog-section" ariaLabelledby="blog-heading">
+        <RecentBlogs />
       </SectionWrapper>
 
       {/* FAQ Section */}

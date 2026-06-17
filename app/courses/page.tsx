@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import MascotImage from '@/components/common/MascotImage';
 import SectionWrapper from '@/components/common/SectionWrapper';
 import { getBreadcrumbSchema } from '@/lib/schema';
@@ -33,6 +34,7 @@ export default function CoursesPage() {
       color: 'text-brand-navy',
       badgeBg: 'bg-brand-navy/15 text-brand-navy',
       borderHover: 'hover:border-brand-navy',
+      iconClass: 'scale-[1.1] transform-gpu',
     },
     {
       title: 'Spelling Rules',
@@ -49,6 +51,7 @@ export default function CoursesPage() {
       color: 'text-brand-green',
       badgeBg: 'bg-brand-green/15 text-brand-green',
       borderHover: 'hover:border-brand-green',
+      iconClass: 'scale-[1.65] -translate-x-[36px] translate-y-[32px] transform-gpu',
     },
     {
       title: 'Public Speaking',
@@ -65,6 +68,7 @@ export default function CoursesPage() {
       color: 'text-brand-orange',
       badgeBg: 'bg-brand-orange/15 text-brand-orange',
       borderHover: 'hover:border-brand-orange',
+      iconClass: 'scale-[1.1] translate-x-[15px] -translate-y-[15px] transform-gpu',
     },
   ];
 
@@ -76,19 +80,44 @@ export default function CoursesPage() {
       />
 
       {/* Hero Header */}
-      <section className="bg-gradient-to-b from-brand-navy/10 to-brand-bg py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="flex justify-center gap-2 text-xs text-gray-500 font-semibold font-inter">
-            <Link href="/" className="hover:text-brand-orange">Home</Link>
-            <span>/</span>
-            <span className="text-brand-navy">Courses</span>
+      <section className="relative bg-gradient-to-b from-brand-navy/10 to-brand-bg py-16 overflow-hidden">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+          {/* Tiger Certification Lottie on the left */}
+          <div className="hidden lg:block absolute -left-4 xl:left-4 bottom-[-16px] pointer-events-none select-none z-0">
+            <MascotImage
+              src="/mascots/tiger cub certification.lottie"
+              alt="Tiger Certification Mascot"
+              width={160}
+              height={160}
+              animation="none"
+            />
           </div>
-          <h1 className="font-sniglet font-bold text-4xl sm:text-5xl text-brand-navy">
-            Our Learning Levels 🗺️
-          </h1>
-          <p className="font-inter text-gray-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
-            Sound Safari Academy features 3 progressive levels. All programs are designed for children aged 5–15 and structured as 8-month expeditions with daily live classes.
-          </p>
+
+          {/* Branch coming from the right outer screen */}
+          <div className="hidden lg:block absolute -right-8 xl:-right-16 top-[-32px] pointer-events-none select-none z-0">
+            <Image
+              src="/mascots/branch.png"
+              alt="Jungle branch"
+              width={350}
+              height={200}
+              priority
+              className="object-contain w-[300px] xl:w-[350px] h-auto translate-x-[15%] -translate-y-[10%]"
+            />
+          </div>
+
+          <div className="relative z-10">
+            <div className="flex justify-center gap-2 text-xs text-gray-500 font-semibold font-inter">
+              <Link href="/" className="hover:text-brand-orange">Home</Link>
+              <span>/</span>
+              <span className="text-brand-navy">Courses</span>
+            </div>
+            <h1 className="font-sniglet font-bold text-4xl sm:text-5xl text-brand-navy mt-4">
+              Our Learning Levels
+            </h1>
+            <p className="font-inter text-gray-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mt-4">
+              Sound Safari Academy features 3 progressive levels. All programs are designed for children aged 5–15 and structured as 8-month expeditions with daily live classes.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -102,13 +131,14 @@ export default function CoursesPage() {
             >
               {/* Mascot visual left */}
               <div className="lg:w-1/4 shrink-0 flex justify-center">
-                <div className="relative p-6 bg-white rounded-2xl border border-gray-100 shadow-inner">
+                <div className="relative p-6 bg-white rounded-2xl border border-gray-100 shadow-inner overflow-hidden w-[228px] h-[228px] flex items-center justify-center">
                   <MascotImage
                     src={course.icon}
                     alt={course.alt}
                     width={180}
                     height={180}
                     animation="bounce"
+                    className={course.iconClass}
                   />
                 </div>
               </div>

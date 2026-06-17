@@ -58,6 +58,7 @@ export default function Navbar() {
   ];
 
   return (
+    <>
     <header
       className={`sticky top-0 w-full z-50 transition-all duration-300 ${
         scrolled
@@ -75,7 +76,7 @@ export default function Navbar() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center focus:ring-2 focus:ring-brand-navy rounded-xl">
+        <Link href="/" className="flex items-center focus:ring-2 focus:ring-brand-navy rounded-xl -ml-2">
           <Image
             src="/logo.png"
             alt="Sound Safari Academy Logo"
@@ -87,7 +88,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center space-x-8">
+        <nav className="hidden lg:flex items-center space-x-10">
           <Link
             href="/"
             className={`font-inter font-semibold text-base transition-colors ${
@@ -158,20 +159,20 @@ export default function Navbar() {
           </div>
 
           <Link
-            href="/contact"
-            className={`font-inter font-semibold text-base transition-colors ${
-              pathname === '/contact' ? 'text-brand-orange' : 'text-brand-navy hover:text-brand-orange'
-            }`}
-          >
-            Contact
-          </Link>
-          <Link
             href="/blog"
             className={`font-inter font-semibold text-base transition-colors ${
               pathname.startsWith('/blog') ? 'text-brand-orange' : 'text-brand-navy hover:text-brand-orange'
             }`}
           >
             Blog
+          </Link>
+          <Link
+            href="/contact"
+            className={`font-inter font-semibold text-base transition-colors ${
+              pathname === '/contact' ? 'text-brand-orange' : 'text-brand-navy hover:text-brand-orange'
+            }`}
+          >
+            Contact
           </Link>
           
           <span className="h-4 w-px bg-gray-200 hidden xl:inline-block" />
@@ -192,7 +193,7 @@ export default function Navbar() {
         </nav>
 
         {/* CTA Button */}
-        <div className="hidden lg:block">
+        <div className="hidden lg:block ml-2">
           <Link
             href="/contact"
             className="bg-brand-navy text-white font-inter font-semibold px-7 py-2.5 rounded-full hover:bg-brand-navy/90 transition shadow-md hover:shadow-lg focus:ring-2 focus:ring-brand-navy focus:ring-offset-2"
@@ -212,13 +213,15 @@ export default function Navbar() {
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer (Outside header to avoid stacking context clip) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 bottom-0 top-[76px] bg-[#FDFBF5] z-[999] overflow-y-auto border-t border-gray-100 flex flex-col p-6 pt-8 space-y-6">
+        <div className="lg:hidden fixed inset-x-0 bottom-0 top-[70px] bg-[#FDFBF5] z-[999] overflow-y-auto border-t border-gray-100 flex flex-col p-6 pt-8 pb-32 space-y-6">
           <nav className="flex flex-col space-y-5">
             <Link
               href="/"
+              onClick={() => setMobileMenuOpen(false)}
               className={`font-inter font-semibold text-xl py-2 ${
                 pathname === '/' ? 'text-brand-orange' : 'text-brand-navy'
               }`}
@@ -227,6 +230,7 @@ export default function Navbar() {
             </Link>
             <Link
               href="/about"
+              onClick={() => setMobileMenuOpen(false)}
               className={`font-inter font-semibold text-xl py-2 ${
                 pathname === '/about' ? 'text-brand-orange' : 'text-brand-navy'
               }`}
@@ -250,6 +254,10 @@ export default function Navbar() {
                     <Link
                       key={course.href}
                       href={course.href}
+                      onClick={() => {
+                        setMobileCoursesOpen(false);
+                        setMobileMenuOpen(false);
+                      }}
                       className={`flex items-center gap-3 py-2.5 font-inter font-semibold text-base ${course.color} hover:text-brand-orange transition-colors`}
                     >
                       <span className={`w-2 h-2 rounded-full shrink-0 ${course.dot}`} />
@@ -261,20 +269,22 @@ export default function Navbar() {
             </div>
 
             <Link
-              href="/contact"
-              className={`font-inter font-semibold text-xl py-2 ${
-                pathname === '/contact' ? 'text-brand-orange' : 'text-brand-navy'
-              }`}
-            >
-              Contact
-            </Link>
-            <Link
               href="/blog"
+              onClick={() => setMobileMenuOpen(false)}
               className={`font-inter font-semibold text-xl py-2 ${
                 pathname.startsWith('/blog') ? 'text-brand-orange' : 'text-brand-navy'
               }`}
             >
               Blog
+            </Link>
+            <Link
+              href="/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`font-inter font-semibold text-xl py-2 ${
+                pathname === '/contact' ? 'text-brand-orange' : 'text-brand-navy'
+              }`}
+            >
+              Contact
             </Link>
 
             <div className="pt-4 border-t border-gray-100/60 flex flex-col space-y-3">
@@ -295,12 +305,13 @@ export default function Navbar() {
 
           <Link
             href="/contact"
+            onClick={() => setMobileMenuOpen(false)}
             className="w-full bg-brand-navy text-white text-center font-inter font-semibold py-3.5 rounded-full hover:bg-brand-navy/90 block shadow-md"
           >
             Book Free Trial
           </Link>
         </div>
       )}
-    </header>
+    </>
   );
 }

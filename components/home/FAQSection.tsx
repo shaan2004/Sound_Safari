@@ -53,21 +53,33 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="py-20 bg-white relative overflow-hidden border-b-2 border-brand-brown/10">
-      {/* Wave top border divider */}
-      <div className="absolute top-0 left-0 right-0 w-full overflow-hidden leading-none z-10 translate-y-[-1px]">
-        <svg
-          className="relative block w-full h-[30px] text-brand-bg fill-current"
-          viewBox="0 0 1200 120"
-          preserveAspectRatio="none"
-        >
-          <path d="M985.66,92.83C906.67,72,823.78,31,741.39,14.65c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" />
-        </svg>
+    <section className="py-20 bg-white relative border-b-2 border-brand-brown/10">
+
+      {/* Monkey mascot bridging from the Blog section above */}
+      <div className="absolute top-0 right-4 md:right-12 lg:right-32 z-30 pointer-events-none">
+        {/* Mobile Monkey */}
+        <MascotImage
+          src="/mascots/Monkey.lottie"
+          alt="Milo the Monkey mascot"
+          width={120}
+          height={120}
+          animation="none"
+          className="lg:hidden filter drop-shadow-md"
+        />
+        {/* Desktop Monkey */}
+        <MascotImage
+          src="/mascots/Monkey.lottie"
+          alt="Milo the Monkey mascot"
+          width={200}
+          height={200}
+          animation="none"
+          className="hidden lg:block filter drop-shadow-md"
+        />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
-        
-        {/* H2 Title with Mascot */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pt-8">
+
+        {/* H2 Title */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-10 mb-16">
           <div className="text-left max-w-2xl">
             <h2 className="font-sniglet font-bold text-3xl sm:text-4xl text-brand-navy mb-4">
@@ -76,18 +88,6 @@ export default function FAQSection() {
             <p className="font-inter text-gray-600 text-sm sm:text-base">
               Learn more about how Sound Safari Academy sets children up for reading and speaking excellence.
             </p>
-          </div>
-          
-          {/* Milo Monkey mascot floating right */}
-          <div className="shrink-0">
-            <MascotImage
-              src="/mascots/Monkey.lottie"
-              alt="Milo the Monkey mascot"
-              width={160}
-              height={160}
-              animation="wiggle"
-              className="filter drop-shadow-md"
-            />
           </div>
         </div>
 
