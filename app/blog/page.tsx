@@ -98,10 +98,10 @@ export default function BlogPage() {
             <span>/</span>
             <span className="text-brand-navy">Parent Resources</span>
           </div>
-          <h1 className="font-sniglet font-bold text-4xl sm:text-5xl lg:text-6xl text-brand-navy leading-tight">
+          <h1 className="font-sniglet font-bold text-3xl sm:text-4xl lg:text-5xl text-brand-navy leading-tight px-2">
             Parent Resources — <span className="text-highlight">Free Expert Guides</span><br className="hidden md:block" /> for Your Child&apos;s Language Journey
           </h1>
-          <p className="font-inter text-gray-800 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-medium mt-4">
+          <p className="font-inter text-gray-800 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed font-medium mt-3 px-4">
             Written by our certified learning coaches. Practical answers to the questions every parent asks.
           </p>
         </div>

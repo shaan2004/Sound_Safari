@@ -83,7 +83,7 @@ export default function CoursesPage() {
       <section className="relative bg-gradient-to-b from-brand-navy/10 to-brand-bg py-16 overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           {/* Tiger Certification Lottie on the left */}
-          <div className="hidden lg:block absolute -left-4 xl:left-4 bottom-[-30px] pointer-events-none select-none z-0">
+          <div className="absolute left-0 bottom-[-10px] lg:-left-4 xl:left-4 lg:bottom-[-30px] pointer-events-none select-none z-0 opacity-40 lg:opacity-100 transform scale-[0.6] lg:scale-100 origin-bottom-left">
             <MascotImage
               src="/mascots/tiger cub certification.lottie"
               alt="Tiger Certification Mascot"
@@ -94,14 +94,14 @@ export default function CoursesPage() {
           </div>
 
           {/* Branch coming from the right outer screen */}
-          <div className="hidden lg:block absolute -right-8 xl:-right-16 top-[-80px] pointer-events-none select-none z-0">
+          <div className="absolute right-0 lg:-right-8 xl:-right-16 top-[-40px] lg:top-[-80px] pointer-events-none select-none z-0 opacity-40 lg:opacity-100">
             <Image
               src="/mascots/branch.png"
               alt="Jungle branch"
               width={450}
               height={300}
               priority
-              className="object-contain w-[400px] xl:w-[480px] h-auto translate-x-[15%] -translate-y-[15%]"
+              className="object-contain w-[200px] lg:w-[400px] xl:w-[480px] h-auto translate-x-[15%] -translate-y-[15%]"
             />
           </div>
 
@@ -111,10 +111,10 @@ export default function CoursesPage() {
               <span>/</span>
               <span className="text-brand-navy">Courses</span>
             </div>
-            <h1 className="font-sniglet font-bold text-4xl sm:text-5xl text-brand-navy mt-4">
+            <h1 className="font-sniglet font-bold text-3xl sm:text-4xl lg:text-5xl text-brand-navy mt-4 px-2">
               Our Learning Levels
             </h1>
-            <p className="font-inter text-gray-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mt-4">
+            <p className="font-inter text-gray-600 text-sm sm:text-base lg:text-lg max-w-xl mx-auto leading-relaxed mt-3 px-4">
               Sound Safari Academy features 3 progressive levels. All programs are designed for children aged 5–15 and structured as 8-month expeditions with daily live classes.
             </p>
           </div>

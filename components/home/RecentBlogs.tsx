@@ -33,7 +33,11 @@ export default function RecentBlogs() {
         </div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-6 pb-8 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 mb-4 md:mb-12 hide-scrollbar px-4 sm:px-6 md:px-0 -mx-4 sm:-mx-6 md:mx-0">
+          <style>{`
+            .hide-scrollbar::-webkit-scrollbar { display: none; }
+            .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+          `}</style>
           {recentArticles.map((article) => {
             const config = categoryConfig[article.category];
             const barColor =
@@ -46,16 +50,16 @@ export default function RecentBlogs() {
             return (
               <article
                 key={article.slug}
-                className="bg-white/10 backdrop-blur-sm rounded-3xl border border-white/10 shadow-lg hover:shadow-2xl hover:bg-white/15 transition-all duration-300 flex flex-col overflow-hidden group"
+                className="bg-white/10 backdrop-blur-sm rounded-3xl border border-white/10 shadow-lg hover:shadow-2xl hover:bg-white/15 transition-all duration-300 flex flex-col overflow-hidden group min-w-[280px] w-[85vw] sm:w-[350px] md:w-auto md:min-w-0 shrink-0 snap-center"
               >
                 {/* Colored top bar */}
                 <div className={`h-2 w-full ${barColor}`} />
                 <div className="p-5 sm:p-6 flex flex-col flex-grow">
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="text-[10px] sm:text-xs font-inter font-semibold text-white/70 bg-white/10 px-2 py-1 rounded-full">
+                    <span className="text-[10px] sm:text-xs font-inter font-semibold text-white/70 bg-white/10 px-2 py-1 rounded-full whitespace-nowrap">
                       {config.emoji} {config.label}
                     </span>
-                    <span className="font-inter text-[10px] sm:text-xs text-white/50">{article.readTime} min</span>
+                    <span className="font-inter text-[10px] sm:text-xs text-white/50 shrink-0">{article.readTime} min</span>
                   </div>
                   <h3 className="font-sniglet font-bold text-sm sm:text-lg text-white mb-2 sm:mb-3 leading-snug group-hover:text-brand-gold transition-colors">
                     {article.title}

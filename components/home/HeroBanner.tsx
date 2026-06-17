@@ -17,7 +17,22 @@ export default function HeroBanner() {
         }
 
         .hero-giraffe, .hero-elephant {
-          display: none;
+          display: block;
+          position: absolute;
+          bottom: 0;
+          opacity: 0.4;
+          z-index: 5;
+          pointer-events: none;
+        }
+
+        .hero-giraffe {
+          left: -10px;
+          width: 120px;
+        }
+
+        .hero-elephant {
+          right: -10px;
+          width: 140px;
         }
 
         .hero-vine-top {
@@ -53,6 +68,11 @@ export default function HeroBanner() {
           }
           .hero-giraffe, .hero-elephant {
             display: block;
+            position: relative;
+            width: auto;
+            opacity: 1;
+            left: auto;
+            right: auto;
           }
           .hero-giraffe {
             grid-column: 1;
@@ -130,14 +150,14 @@ export default function HeroBanner() {
             width={280}
             height={420}
             priority={true}
-            sizes="(max-width:640px) 0px, (max-width:1024px) 150px, 280px"
+            sizes="(max-width:640px) 150px, (max-width:1024px) 150px, 280px"
             style={{ width: '100%', height: 'auto', objectFit: 'contain', objectPosition: 'bottom', mixBlendMode: 'multiply' }}
           />
         </div>
 
         {/* Center content wrapper */}
         <div className="hero-center-content-wrapper">
-          <div className="hero-center-content flex flex-col items-center justify-center text-center px-6 gap-5">
+          <div className="hero-center-content flex flex-col items-center justify-center text-center px-6 gap-5 -mt-20 sm:mt-0">
 
             {/* Trust badge row */}
             <div className="flex flex-wrap justify-center gap-2">
@@ -190,7 +210,7 @@ export default function HeroBanner() {
             width={280}
             height={360}
             priority={true}
-            sizes="(max-width:640px) 0px, (max-width:1024px) 150px, 280px"
+            sizes="(max-width:640px) 150px, (max-width:1024px) 150px, 280px"
             style={{ width: '100%', height: 'auto', objectFit: 'contain', objectPosition: 'bottom', mixBlendMode: 'multiply' }}
           />
         </div>
