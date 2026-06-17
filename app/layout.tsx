@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s | Sound Safari Academy',
   },
   description:
-    'Transform your child into a fluent reader and confident speaker with live 1-on-1 classes via Google Meet. Expert-led Phonics, Spelling, and Public Speaking programs for ages 5–15.',
+    'Transform your child into a fluent reader and confident speaker with live classes for small groups (5-10 kids) via Google Meet. Expert-led Phonics, Spelling, and Public Speaking programs for ages 5–15.',
   keywords: [
     'online phonics classes for kids',
     'spelling classes for children online',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     'English reading tutor for beginners',
     'kids language classes Coimbatore',
     'online kids academy India',
-    'live 1 on 1 reading class for child',
+    'live small-group reading class for child',
     'phonics reading program ages 5 15',
     'confident speaking classes for children',
     'elocution classes for school students',
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     siteName: 'Sound Safari Academy',
     title: 'Sound Safari Academy | Online Kids Language Classes',
     description:
-      'Live 1-on-1 Phonics, Spelling & Public Speaking coaching for kids aged 5–15. Book a FREE placement session over Google Meet today!',
+      'Live Phonics, Spelling & Public Speaking coaching for small groups (5-10 kids) aged 5–15. Book a FREE 1-on-1 placement session over Google Meet today!',
     images: [
       {
         url: '/og-image.jpg',
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Sound Safari Academy | Online Kids Language Classes',
-    description: 'Live 1-on-1 Phonics, Spelling & Public Speaking coaching for kids aged 5–15.',
+    description: 'Live Phonics, Spelling & Public Speaking coaching for small groups (5-10 kids) aged 5–15.',
     images: ['/og-image.jpg'],
   },
   verification: {

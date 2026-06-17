@@ -9,7 +9,7 @@ export default function ProgramsGrid() {
     {
       title: 'Phonics Foundation',
       age: 'Level 1',
-      description: 'Learn letter sounds and blending. Read words and sentences fluently. Improve pronunciation and reading confidence with guided 1-on-1 coaching.',
+      description: 'Learn letter sounds and blending. Read words and sentences fluently. Improve pronunciation and reading confidence with guided small-group coaching (5-10 kids).',
       icon: '/mascots/elephant_live.mp4',
       alt: 'Ellie the Elephant — Phonics Foundation course mascot',
       href: '/courses/phonics-reading',
@@ -64,7 +64,7 @@ export default function ProgramsGrid() {
             Interactive Online <span className="text-highlight">Phonics Classes</span>, Spelling Programs &amp; Public Speaking Coaching for Kids
           </h2>
           <p className="font-inter text-gray-600 text-base sm:text-lg">
-            Choose the perfect level for your child&apos;s language adventure. Every track is guided 1-on-1 by our certified safari coaches.
+            Choose the perfect level for your child&apos;s language adventure. Every track is guided in small groups (5-10 kids) by our certified safari coaches.
           </p>
         </div>
 

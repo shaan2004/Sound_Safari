@@ -9,7 +9,7 @@ import { Calendar, Clock, Monitor, UserCheck } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Level 1 – Phonics Foundation | Sound Safari Academy',
   description:
-    'Learn letter sounds, blending, and decoding with Level 1: Phonics Foundation. Live 1-on-1 daily Google Meet classes for kids aged 5–15. 8-month program.',
+    'Learn letter sounds, blending, and decoding with Level 1: Phonics Foundation. Live daily Google Meet classes for small groups (5-10 kids) aged 5–15. 8-month program.',
   alternates: { canonical: 'https://soundsafariacademy.com/courses/phonics-reading' },
 };
 

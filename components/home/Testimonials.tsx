@@ -22,7 +22,7 @@ const testimonials = [
     color: "bg-brand-green",
   },
   {
-    quote: "Milo the monkey gave Aarav the courage to speak in front of his class. The live 1-on-1 coaching is incredibly interactive and helpful.",
+    quote: "Milo the monkey gave Aarav the courage to speak in front of his class. The live small-group coaching is incredibly interactive and helpful.",
     parentName: "Anjali",
     childInfo: "Aarav's Mom, Age 10",
     rating: 5,

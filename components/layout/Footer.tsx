@@ -26,7 +26,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-white/90 text-sm font-inter leading-relaxed">
-              Explore Words. Speak Confidently. Shine Bright! Sound Safari Academy provides premium 1-on-1 language coaching in Phonics, Spelling, and Public Speaking for children aged 5–15.
+              Explore Words. Speak Confidently. Shine Bright! Sound Safari Academy provides premium small-group language coaching in Phonics, Spelling, and Public Speaking for children aged 5–15.
             </p>
             <p className="text-white/70 text-xs font-inter leading-relaxed mt-1">
               Empowering young readers across India — founded in Coimbatore

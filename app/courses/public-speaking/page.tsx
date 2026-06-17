@@ -9,7 +9,7 @@ import { Calendar, Clock, Monitor, UserCheck } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Level 3 – Public Speaking | Sound Safari Academy',
   description:
-    'Develop confident speaking, grammar, and advanced reading with Level 3: Public Speaking. Live 1-on-1 daily Google Meet classes for kids aged 5–15. 8-month program.',
+    'Develop confident speaking, grammar, and advanced reading with Level 3: Public Speaking. Live daily Google Meet classes for small groups (5-10 kids) aged 5–15. 8-month program.',
   alternates: { canonical: 'https://soundsafariacademy.com/courses/public-speaking' },
 };
 

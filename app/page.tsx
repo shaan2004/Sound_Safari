@@ -14,7 +14,7 @@ import { getFAQPageSchema } from '@/lib/schema';
 export const metadata: Metadata = {
   title: 'Online Phonics, Spelling & Public Speaking Classes for Kids',
   description:
-    'Transform your child into a fluent reader and confident speaker. Live 1-on-1 sessions via Google Meet for ages 5–15. Book your FREE placement session today!',
+    'Transform your child into a fluent reader and confident speaker. Live sessions via Google Meet for small groups (5-10 kids) ages 5–15. Book your FREE 1-on-1 placement session today!',
   alternates: { canonical: 'https://soundsafariacademy.com' },
   openGraph: { url: 'https://soundsafariacademy.com' },
 };

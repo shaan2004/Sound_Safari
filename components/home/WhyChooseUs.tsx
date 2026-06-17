@@ -19,7 +19,7 @@ export default function WhyChooseUs() {
       bg: 'bg-brand-green',
     },
     {
-      title: 'Live 1-on-1 Google Meet',
+      title: 'Live Small-Group Google Meet',
       description: 'Classes are conducted live with no pre-recorded videos. Your child receives the full attention they need to speak and learn confidently.',
       icon: <Video className="w-8 h-8 text-white" />,
       bg: 'bg-brand-orange',

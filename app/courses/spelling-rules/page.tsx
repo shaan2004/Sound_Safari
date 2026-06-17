@@ -9,7 +9,7 @@ import { Calendar, Clock, Monitor, UserCheck } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Level 2 – Spelling Rules | Sound Safari Academy',
   description:
-    'Master 20 essential spelling rules with Level 2: Spelling Rules. Live 1-on-1 daily Google Meet classes for kids aged 5–15. 8-month program.',
+    'Master 20 essential spelling rules with Level 2: Spelling Rules. Live daily Google Meet classes for small groups (5-10 kids) aged 5–15. 8-month program.',
   alternates: { canonical: 'https://soundsafariacademy.com/courses/spelling-rules' },
 };
 

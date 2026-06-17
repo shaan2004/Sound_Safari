@@ -21,7 +21,7 @@ export default function AboutPage() {
 
   const values = [
     { title: 'Excellence', icon: <Award className="w-6 h-6 text-white" />, desc: 'We deliver structured, premium quality curriculum guided by experts.', bg: 'bg-brand-navy' },
-    { title: 'Personalisation', icon: <Compass className="w-6 h-6 text-white" />, desc: 'Every class is 1-on-1, letting each child learn at their unique pace.', bg: 'bg-brand-green' },
+    { title: 'Small Group Focus', icon: <Compass className="w-6 h-6 text-white" />, desc: 'Classes are conducted in small, engaging groups of 5-10 kids.', bg: 'bg-brand-green' },
     { title: 'Trust', icon: <Shield className="w-6 h-6 text-white" />, desc: 'Transparent parents updates, flexible makeups, and safe environments.', bg: 'bg-brand-orange' },
     { title: 'Courage', icon: <Zap className="w-6 h-6 text-white" />, desc: 'We help kids conquer Stage Fear and speak up with bravery.', bg: 'bg-[#FF2D2D]' },
     { title: 'Growth', icon: <Sparkles className="w-6 h-6 text-white" />, desc: 'We foster continuous milestones, celebrating every small word victory.', bg: 'bg-brand-gold' },
@@ -106,7 +106,7 @@ export default function AboutPage() {
                   </li>
                   <li className="flex gap-3 text-sm">
                     <span className="w-6 h-6 rounded-full bg-brand-green/20 text-brand-green font-bold flex items-center justify-center shrink-0">2</span>
-                    <p className="font-inter text-gray-600 leading-relaxed"><strong>Customise:</strong> Maintain 1-on-1 Google Meet setups to give every child dedicated, focused attention.</p>
+                    <p className="font-inter text-gray-600 leading-relaxed"><strong>Collaborate:</strong> Maintain small Google Meet setups (5-10 kids) to give every child focused attention and peer interaction.</p>
                   </li>
                   <li className="flex gap-3 text-sm">
                     <span className="w-6 h-6 rounded-full bg-brand-orange/20 text-brand-orange font-bold flex items-center justify-center shrink-0">3</span>

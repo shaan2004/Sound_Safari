@@ -45,7 +45,7 @@ const articleBodies: Record<string, React.ReactNode> = {
       <p>The most effective fix is structured phonics — teaching children the sound each letter or letter combination makes, then practising blending those sounds together. This should be done in short, daily sessions (10–15 minutes) with consistent, positive reinforcement.</p>
       <p>Cover up pictures in the reading book and ask your child to focus only on the letters. Use your finger to point to each letter sound slowly, then blend them together. Over time, this builds the habit of decoding rather than guessing.</p>
       <h2>When to Seek Professional Help</h2>
-      <p>If your child has been reading for 6+ months and is still consistently guessing rather than decoding, a structured 1-on-1 intervention is the most efficient path forward. A placement assessment will identify exactly which phonics skills are missing and create a personalised learning path.</p>
+      <p>If your child has been reading for 6+ months and is still consistently guessing rather than decoding, a structured small-group intervention is the most efficient path forward. A placement assessment will identify exactly which phonics skills are missing and create a personalised learning path.</p>
     </div>
   ),
   'how-to-teach-child-to-blend-sounds': (
@@ -65,7 +65,7 @@ const articleBodies: Record<string, React.ReactNode> = {
       <h2>Step 3: Move from Oral Blending to Written Words</h2>
       <p>Once your child can orally blend sounds you say aloud, connect sounds to letters. Write "c-a-t" on a card, point to each letter and say its sound, then blend. Start with CVC words (consonant-vowel-consonant) before moving to blends like "bl," "cr," or "st."</p>
       <h2>How Long Does It Take?</h2>
-      <p>With 10 minutes of daily practice, most children make meaningful blending progress within 4–6 weeks. Children who struggle beyond this point often benefit from a structured 1-on-1 phonics program where a coach can identify and address their specific difficulty in real time.</p>
+      <p>With 10 minutes of daily practice, most children make meaningful blending progress within 4–6 weeks. Children who struggle beyond this point often benefit from a structured small-group phonics program where a coach can identify and address their specific difficulty in real time.</p>
     </div>
   ),
   'my-kid-struggles-to-read-simple-words': (
@@ -83,7 +83,7 @@ const articleBodies: Record<string, React.ReactNode> = {
       <h2>What Actually Helps</h2>
       <p>Daily 5-minute letter-sound drills using flashcards build automaticity faster than reading practice alone. Pair each letter with a memorable picture or character — "s is for snake that hisses." Once automaticity is achieved, blending and reading simple words follows quickly.</p>
       <h2>School Is Not Enough</h2>
-      <p>Most classrooms move at the pace of the majority. Children who need more repetition and consolidation time do not get it in a group setting. One-to-one coaching — even one session per week — provides the targeted, responsive practice that closes the gap efficiently.</p>
+      <p>Most classrooms move at the pace of the majority. Children who need more repetition and consolidation time do not get it in a large group setting. Small-group coaching — even one session per week — provides the targeted, responsive practice that closes the gap efficiently.</p>
     </div>
   ),
   'why-does-my-child-mix-up-b-and-d': (
@@ -165,7 +165,7 @@ const articleBodies: Record<string, React.ReactNode> = {
       <h3>3. Use storytelling as a bridge</h3>
       <p>Stories are emotionally safe because the child speaks as a character, not as themselves. Ask them to narrate a favourite story, describe a dream, or make up an adventure. This builds fluency without the pressure of being "right."</p>
       <h2>The Role of Structured Coaching</h2>
-      <p>Weekly 1-on-1 speaking sessions with a patient, trained coach provide a safe space to build confidence gradually. Most shy children show significant improvement within 8–12 weeks of structured, supportive speaking practice.</p>
+      <p>Weekly small-group speaking sessions with a patient, trained coach provide a safe space to build confidence gradually. Most shy children show significant improvement within 8–12 weeks of structured, supportive speaking practice.</p>
     </div>
   ),
   'activities-to-build-confidence-in-speaking-for-kids': (
@@ -204,7 +204,7 @@ const articleBodies: Record<string, React.ReactNode> = {
       <h2>Why Forcing It Backfires</h2>
       <p>Being forced to speak before they are ready typically makes speaking fear worse, not better. A child who is put on the spot and freezes has now added another negative experience to their memory bank. Confidence is built through success, not through survival.</p>
       <h2>How Professional Coaching Helps</h2>
-      <p>A skilled speaking coach creates a completely safe, judgment-free environment where the child can take small speaking risks and succeed repeatedly. Over 8–12 weeks of 1-on-1 sessions, most fearful children transform into children who actively volunteer to speak — because speaking has become associated with success, not fear.</p>
+      <p>A skilled speaking coach creates a completely safe, judgment-free environment where the child can take small speaking risks and succeed repeatedly. Over 8–12 weeks of small-group sessions, most fearful children transform into children who actively volunteer to speak — because speaking has become associated with success, not fear.</p>
     </div>
   ),
 };
@@ -232,7 +232,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 
   const articleFAQs = [
     { question: `Is it normal for children to struggle with ${article.category === 'phonics' ? 'reading' : article.category === 'spelling' ? 'spelling' : 'speaking in public'}?`, answer: `Yes — many children face challenges in this area. The key is identifying the specific gap early and addressing it with targeted, structured support rather than generic practice.` },
-    { question: 'How quickly can my child improve with structured coaching?', answer: 'Most children show measurable improvement within 6–8 weeks of consistent 1-on-1 coaching sessions. A personalised placement assessment helps identify exactly where to start for fastest progress.' },
+    { question: 'How quickly can my child improve with structured coaching?', answer: 'Most children show measurable improvement within 6–8 weeks of consistent small-group coaching sessions. A personalised placement assessment helps identify exactly where to start for fastest progress.' },
     { question: 'What does a free placement session involve?', answer: 'A live, 15-minute 1-on-1 session over Google Meet where our coach assesses your child\'s current level through friendly, game-like activities — no tests, no pressure. You receive a personalised recommendation immediately after.' },
   ];
 

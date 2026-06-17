@@ -22,7 +22,7 @@ export default function CoursesPage() {
     {
       title: 'Phonics Foundation',
       badge: 'Level 1',
-      description: 'Learn letter sounds and blending. Read words and sentences with growing fluency. Improve pronunciation and build absolute reading confidence through live 1-on-1 coaching.',
+      description: 'Learn letter sounds and blending. Read words and sentences with growing fluency. Improve pronunciation and build absolute reading confidence through live small-group coaching (5-10 kids).',
       bullets: [
         'Learn letter sounds and blending',
         'Read words and sentences',

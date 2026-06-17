@@ -74,7 +74,7 @@ export default function CourseDetailSections({
               </h1>
               
               <p className="font-inter text-gray-600 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
-                A live 1-on-1 language adventure program tailored specifically to build your child&apos;s speaking confidence and word foundations.
+                A live small-group language adventure program tailored specifically to build your child&apos;s speaking confidence and word foundations.
               </p>
             </div>
 
