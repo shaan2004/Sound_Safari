@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-gray-800 font-inter antialiased min-h-screen selection:bg-brand-gold selection:text-brand-navy;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sniglet font-bold text-brand-navy tracking-wide;
+  }
+}
+
+/* Custom Accessibility Focus Ring */
+*:focus-visible {
+  outline: none;
+  @apply ring-2 ring-brand-navy ring-offset-2 ring-offset-brand-bg;
+}
+
+/* Wooden board sign texture styling */
+.wood-board {
+  background: linear-gradient(135deg, #a0522d 0%, #8b4513 100%);
+  border: 4px solid #5c2c0c;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.4), 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  position: relative;
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+}
+
+.wood-board::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 4px, transparent 4px, transparent 8px);
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FDFBF5;
+}
+::-webkit-scrollbar-thumb {
+  background: #1B6B2E;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1B3B8B;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.scrollbar-none {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Animation for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Highlighted Font Utility ─────────────────────────────────────────────── */
+/* Usage: wrap keywords in <span className="text-highlight"> */
+.text-highlight,
+.text-highlight-purple,
+.text-highlight-green,
+.text-highlight-orange {
+  font-family: var(--font-playpen), cursive;
+  font-weight: 700;
+}
+
+/* ── Blog Article Styles ──────────────────────────────────────────────────── */
+.article-body h2 {
+  @apply font-sniglet font-bold text-2xl text-brand-navy mt-10 mb-4;
+}
+.article-body h3 {
+  @apply font-sniglet font-bold text-xl text-brand-green mt-8 mb-3;
+}
+.article-body p {
+  @apply font-inter text-gray-700 text-base leading-relaxed mb-5;
+}
+.article-body ul {
+  @apply list-disc list-inside space-y-2 font-inter text-gray-700 text-base mb-5 pl-2;
+}
+.article-body strong {
+  @apply font-semibold text-brand-navy;
+}
+
+.article-cta-banner {
+  @apply mt-12 bg-brand-navy rounded-3xl p-8 text-center space-y-4 border-b-4 border-brand-gold;
+}
+.article-cta-banner h3 {
+  @apply font-sniglet font-bold text-2xl text-white;
+}
+.article-cta-banner p {
+  @apply font-inter text-white/90 text-sm max-w-lg mx-auto leading-relaxed;
+}
+
+.btn-primary {
+  @apply inline-block bg-brand-orange text-white font-inter font-semibold text-sm px-6 py-3 rounded-xl hover:bg-brand-orange/90 transition shadow-md;
+}
+
+/* Category pill */
+.category-pill {
+  @apply inline-block font-inter font-semibold text-xs px-3 py-1 rounded-full;
+}
+.category-pill-phonics  { @apply bg-brand-navy/10 text-brand-navy; }
+.category-pill-spelling { @apply bg-brand-green/10 text-brand-green; }
+.category-pill-speaking { @apply bg-brand-orange/10 text-brand-orange; }
+
