@@ -88,17 +88,20 @@ export default function BlogPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-b from-brand-navy/10 to-brand-bg py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <div className="flex justify-center gap-2 text-xs text-gray-500 font-semibold font-inter">
+      <section className="relative bg-[url('/mascots/blog_hero.png')] bg-cover bg-center bg-no-repeat py-10 lg:py-14">
+        {/* Radial gradient overlay: High opacity in the center for text legibility, fading out at the edges so the image is visible */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.6)_50%,rgba(255,255,255,0.1)_100%)]"></div>
+        
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+          <div className="flex justify-center gap-2 text-xs text-gray-700 font-semibold font-inter mb-2">
             <Link href="/" className="hover:text-brand-orange">Home</Link>
             <span>/</span>
             <span className="text-brand-navy">Parent Resources</span>
           </div>
-          <h1 className="font-sniglet font-bold text-4xl sm:text-5xl text-brand-navy">
-            Parent Resources — <span className="text-highlight">Free Expert Guides</span> for Your Child&apos;s Language Journey
+          <h1 className="font-sniglet font-bold text-4xl sm:text-5xl lg:text-6xl text-brand-navy leading-tight">
+            Parent Resources — <span className="text-highlight">Free Expert Guides</span><br className="hidden md:block" /> for Your Child&apos;s Language Journey
           </h1>
-          <p className="font-inter text-gray-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="font-inter text-gray-800 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-medium mt-4">
             Written by our certified learning coaches. Practical answers to the questions every parent asks.
           </p>
         </div>

@@ -83,25 +83,25 @@ export default function CoursesPage() {
       <section className="relative bg-gradient-to-b from-brand-navy/10 to-brand-bg py-16 overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           {/* Tiger Certification Lottie on the left */}
-          <div className="hidden lg:block absolute -left-4 xl:left-4 bottom-[-16px] pointer-events-none select-none z-0">
+          <div className="hidden lg:block absolute -left-4 xl:left-4 bottom-[-30px] pointer-events-none select-none z-0">
             <MascotImage
               src="/mascots/tiger cub certification.lottie"
               alt="Tiger Certification Mascot"
-              width={160}
-              height={160}
+              width={220}
+              height={220}
               animation="none"
             />
           </div>
 
           {/* Branch coming from the right outer screen */}
-          <div className="hidden lg:block absolute -right-8 xl:-right-16 top-[-32px] pointer-events-none select-none z-0">
+          <div className="hidden lg:block absolute -right-8 xl:-right-16 top-[-80px] pointer-events-none select-none z-0">
             <Image
               src="/mascots/branch.png"
               alt="Jungle branch"
-              width={350}
-              height={200}
+              width={450}
+              height={300}
               priority
-              className="object-contain w-[300px] xl:w-[350px] h-auto translate-x-[15%] -translate-y-[10%]"
+              className="object-contain w-[400px] xl:w-[480px] h-auto translate-x-[15%] -translate-y-[15%]"
             />
           </div>
 
