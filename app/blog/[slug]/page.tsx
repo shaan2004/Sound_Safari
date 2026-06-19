@@ -8,9 +8,15 @@ import { getBreadcrumbSchema, getFAQPageSchema } from '@/lib/schema';
 export const revalidate = 3600; // ISR: Revalidate every hour
 
 export async function generateStaticParams() {
-  await dbConnect();
-  const articles = await BlogPost.find({ status: 'Published' }).select('slug').lean();
-  return articles.map((a) => ({ slug: a.slug }));
+  try {
+    await dbConnect();
+    const articles = await BlogPost.find({ status: 'Published' }).select('slug').lean();
+    return articles.map((a) => ({ slug: a.slug }));
+  } catch (err) {
+    // If DB is unreachable at build time, return empty array
+    // Pages will be generated on-demand via ISR
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {

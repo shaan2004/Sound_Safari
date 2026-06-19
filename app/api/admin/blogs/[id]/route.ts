@@ -55,6 +55,10 @@ export async function PUT(request: Request, { params }: { params: { id: string }
     }
 
     const updatedBlog = await BlogPost.findByIdAndUpdate(params.id, data, { new: true });
+
+    if (!updatedBlog) {
+      return NextResponse.json({ success: false, error: 'Blog not found' }, { status: 404 });
+    }
     
     // Clear Next.js cache so updates appear instantly
     const { revalidatePath } = require('next/cache');
