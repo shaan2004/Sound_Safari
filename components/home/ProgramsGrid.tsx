@@ -9,7 +9,7 @@ export default function ProgramsGrid() {
     {
       title: 'Phonics Foundation',
       age: 'Level 1',
-      description: 'Learn letter sounds and blending. Read words and sentences fluently. Improve pronunciation and reading confidence with guided small-group coaching (5-10 kids).',
+      description: 'Learn letter sounds and blending. Read words and sentences fluently. Improve pronunciation and reading confidence with guided live online coaching.',
       icon: '/mascots/elephant_live.mp4',
       alt: 'Ellie the Elephant — Phonics Foundation course mascot',
       href: '/courses/phonics-reading',
@@ -64,7 +64,7 @@ export default function ProgramsGrid() {
             Interactive Online <span className="text-highlight">Phonics Classes</span>, Spelling Programs &amp; Public Speaking Coaching for Kids
           </h2>
           <p className="font-inter text-gray-600 text-base sm:text-lg">
-            Choose the perfect level for your child&apos;s language adventure. Every track is guided in small groups (5-10 kids) by our certified safari coaches.
+            Choose the perfect level for your child&apos;s language adventure. Every track is guided in live online classes by our certified safari coaches.
           </p>
         </div>
 
@@ -129,6 +129,15 @@ export default function ProgramsGrid() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* All-in-One Crash Course CTA */}
+        <div className="mt-16 text-center bg-brand-gold/10 border-2 border-brand-gold/30 p-8 sm:p-12 rounded-[2rem] max-w-4xl mx-auto shadow-sm transition-all hover:shadow-lg">
+          <h3 className="font-sniglet font-bold text-2xl sm:text-3xl text-brand-navy mb-4">Want the ultimate language foundation?</h3>
+          <p className="font-inter text-gray-700 mb-8 max-w-2xl mx-auto text-base sm:text-lg">Don&apos;t just stop at one level. Combine Phonics, Spelling Rules, and Public Speaking into our intensive 8-month Crash Course!</p>
+          <Link href="/courses/all-in-one-crash-course" className="inline-block bg-brand-orange text-white font-inter font-bold text-base px-8 py-4 rounded-xl shadow-md hover:shadow-lg hover:bg-[#E55A00] transition-all hover:-translate-y-1">
+            Get all three in one course 🚀
+          </Link>
         </div>
 
       </div>

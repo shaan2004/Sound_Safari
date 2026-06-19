@@ -1,40 +1,34 @@
 import type { MetadataRoute } from 'next';
+import dbConnect from '@/lib/db';
+import { BlogPost } from '@/models/BlogPost';
 
 const BASE = 'https://soundsafariacademy.com';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages = [
-    { url: BASE,                                                                    priority: 1.0,  changeFrequency: 'weekly'  },
-    { url: `${BASE}/about`,                                                         priority: 0.8,  changeFrequency: 'monthly' },
-    { url: `${BASE}/courses`,                                                       priority: 0.9,  changeFrequency: 'weekly'  },
-    { url: `${BASE}/contact`,                                                       priority: 0.7,  changeFrequency: 'monthly' },
-    { url: `${BASE}/blog`,                                                          priority: 0.9,  changeFrequency: 'weekly'  },
+    { url: BASE,                                                                    priority: 1.0,  changeFrequency: 'weekly' as const },
+    { url: `${BASE}/about`,                                                         priority: 0.8,  changeFrequency: 'monthly' as const },
+    { url: `${BASE}/courses`,                                                       priority: 0.9,  changeFrequency: 'weekly' as const },
+    { url: `${BASE}/contact`,                                                       priority: 0.7,  changeFrequency: 'monthly' as const },
+    { url: `${BASE}/blog`,                                                          priority: 0.9,  changeFrequency: 'weekly' as const },
     // Course categories
-    { url: `${BASE}/courses/phonics-reading`,                                       priority: 0.85, changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/phonics-reading/letter-sounds`,                         priority: 0.8,  changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/phonics-reading/words-sentences`,                       priority: 0.8,  changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/phonics-reading/pronunciation-fluency`,                 priority: 0.8,  changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/spelling-rules`,                                        priority: 0.85, changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/spelling-rules/spelling-accuracy`,                      priority: 0.8,  changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/spelling-rules/word-formation`,                         priority: 0.8,  changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/spelling-rules/rules-mastery`,                          priority: 0.8,  changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/public-speaking`,                                       priority: 0.85, changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/public-speaking/speaking-confidence`,                   priority: 0.8,  changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/public-speaking/grammar-communication`,                 priority: 0.8,  changeFrequency: 'monthly' },
-    { url: `${BASE}/courses/public-speaking/reading-comprehension`,                 priority: 0.8,  changeFrequency: 'monthly' },
-    // Blog articles
-    { url: `${BASE}/blog/why-is-my-child-guessing-words-when-reading`,              priority: 0.75, changeFrequency: 'monthly' },
-    { url: `${BASE}/blog/how-to-teach-child-to-blend-sounds`,                       priority: 0.75, changeFrequency: 'monthly' },
-    { url: `${BASE}/blog/my-kid-struggles-to-read-simple-words`,                    priority: 0.75, changeFrequency: 'monthly' },
-    { url: `${BASE}/blog/why-does-my-child-mix-up-b-and-d`,                         priority: 0.75, changeFrequency: 'monthly' },
-    { url: `${BASE}/blog/fun-ways-to-teach-spelling-rules`,                         priority: 0.75, changeFrequency: 'monthly' },
-    { url: `${BASE}/blog/spelling-help-for-3rd-grader`,                             priority: 0.75, changeFrequency: 'monthly' },
-    { url: `${BASE}/blog/how-to-help-shy-child-speak-up-in-class`,                  priority: 0.75, changeFrequency: 'monthly' },
-    { url: `${BASE}/blog/activities-to-build-confidence-in-speaking-for-kids`,      priority: 0.75, changeFrequency: 'monthly' },
-    { url: `${BASE}/blog/why-is-my-child-scared-to-speak-in-front-of-people`,       priority: 0.75, changeFrequency: 'monthly' },
-  ] as MetadataRoute.Sitemap;
+    { url: `${BASE}/courses/phonics-reading`,                                       priority: 0.85, changeFrequency: 'monthly' as const },
+    { url: `${BASE}/courses/spelling-rules`,                                        priority: 0.85, changeFrequency: 'monthly' as const },
+    { url: `${BASE}/courses/public-speaking`,                                       priority: 0.85, changeFrequency: 'monthly' as const },
+  ];
 
-  return staticPages.map((p) => ({
+  await dbConnect();
+  const articles = await BlogPost.find({ status: 'Published' }).select('slug').lean();
+  
+  const dynamicBlogPages = articles.map((article) => ({
+    url: `${BASE}/blog/${article.slug}`,
+    priority: 0.75,
+    changeFrequency: 'monthly' as const,
+  }));
+
+  const allPages = [...staticPages, ...dynamicBlogPages];
+
+  return allPages.map((p) => ({
     ...p,
     lastModified: new Date().toISOString(),
   }));

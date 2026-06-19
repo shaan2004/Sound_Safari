@@ -10,6 +10,7 @@ const courseData = [
   { title: 'Phonics Foundation', href: '/courses/phonics-reading',  color: 'text-brand-navy',   dot: 'bg-brand-navy'   },
   { title: 'Spelling Rules',     href: '/courses/spelling-rules',   color: 'text-brand-green',  dot: 'bg-brand-green'  },
   { title: 'Public Speaking',    href: '/courses/public-speaking',  color: 'text-brand-orange', dot: 'bg-brand-orange' },
+  { title: 'All-in-One Crash Course', href: '/courses/all-in-one-crash-course', color: 'text-brand-gold', dot: 'bg-brand-gold' },
 ];
 
 export default function Navbar() {
@@ -56,6 +57,8 @@ export default function Navbar() {
     { name: 'About Us', href: '/about' },
     { name: 'Contact', href: '/contact' },
   ];
+
+  if (pathname.startsWith('/admin-portal')) return null;
 
   return (
     <>

@@ -22,7 +22,8 @@ export default function CoursesPage() {
     {
       title: 'Phonics Foundation',
       badge: 'Level 1',
-      description: 'Learn letter sounds and blending. Read words and sentences with growing fluency. Improve pronunciation and build absolute reading confidence through live small-group coaching (5-10 kids).',
+      duration: '6 Months',
+      description: 'Learn letter sounds and blending. Read words and sentences with growing fluency. Improve pronunciation and build absolute reading confidence through live online coaching.',
       bullets: [
         'Learn letter sounds and blending',
         'Read words and sentences',
@@ -39,6 +40,7 @@ export default function CoursesPage() {
     {
       title: 'Spelling Rules',
       badge: 'Level 2',
+      duration: '4 Months',
       description: 'Master 20 essential spelling rules without boring rote memorisation. Build confidence in reading, word formation, and writing accuracy through structured safari adventures.',
       bullets: [
         'Master 20 essential spelling rules',
@@ -56,6 +58,7 @@ export default function CoursesPage() {
     {
       title: 'Public Speaking',
       badge: 'Level 3',
+      duration: '3 Months',
       description: 'Develop confident speaking skills and overcome stage fright. Improve grammar, communication, and enhance advanced reading and comprehension abilities.',
       bullets: [
         'Develop confident speaking skills',
@@ -90,6 +93,7 @@ export default function CoursesPage() {
               width={220}
               height={220}
               animation="none"
+              className=""
             />
           </div>
 
@@ -115,7 +119,7 @@ export default function CoursesPage() {
               Our Learning Levels
             </h1>
             <p className="font-inter text-gray-600 text-sm sm:text-base lg:text-lg max-w-xl mx-auto leading-relaxed mt-3 px-4">
-              Sound Safari Academy features 3 progressive levels. All programs are designed for children aged 5–15 and structured as 8-month expeditions with daily live classes.
+              Sound Safari Academy features 3 progressive learning paths. All programs are designed for children aged 5–15 and structured to build confidence with daily live classes.
             </p>
           </div>
         </div>
@@ -157,7 +161,7 @@ export default function CoursesPage() {
                 {/* Specs strip */}
                 <div className="flex flex-wrap gap-3 text-xs font-semibold text-gray-500 font-inter">
                   <span className="bg-gray-100 px-3 py-1.5 rounded-lg">👦 Ages 5 – 15</span>
-                  <span className="bg-gray-100 px-3 py-1.5 rounded-lg">📅 8 Months</span>
+                  <span className="bg-gray-100 px-3 py-1.5 rounded-lg">📅 {course.duration}</span>
                   <span className="bg-gray-100 px-3 py-1.5 rounded-lg">💻 Daily GMeet (45m – 1hr)</span>
                 </div>
 
@@ -194,6 +198,16 @@ export default function CoursesPage() {
               </div>
             </div>
           ))}
+
+          {/* All-in-One Crash Course Widget */}
+          <div className="mt-16 bg-brand-orange/10 border-2 border-brand-orange/30 rounded-[2rem] p-8 sm:p-12 text-center max-w-4xl mx-auto relative overflow-hidden transition-all duration-300 hover:shadow-lg">
+             <div className="absolute top-0 right-0 bg-brand-orange text-white font-bold font-inter text-[10px] sm:text-xs px-4 py-1.5 rounded-bl-xl uppercase tracking-wider shadow-sm">POPULAR</div>
+             <h3 className="font-sniglet font-bold text-2xl sm:text-3xl text-brand-navy mb-4">Want the ultimate language foundation?</h3>
+             <p className="font-inter text-gray-700 mb-8 max-w-2xl mx-auto text-base sm:text-lg">Don&apos;t just stop at one level. Combine Phonics, Spelling Rules, and Public Speaking into our intensive 8-month Crash Course!</p>
+             <Link href="/courses/all-in-one-crash-course" className="inline-block bg-brand-navy text-white font-inter font-bold text-base px-8 py-4 rounded-xl shadow-lg hover:shadow-xl hover:bg-brand-navy/90 transition-all hover:-translate-y-1">
+               Get all three in one course 🚀
+             </Link>
+          </div>
         </div>
       </SectionWrapper>
     </>

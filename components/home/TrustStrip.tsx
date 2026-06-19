@@ -6,7 +6,7 @@ export default function TrustStrip() {
   const stats = [
     { label: '500+ Kids Enrolled', emoji: '🧒' },
     { label: '3 Expert Programs', emoji: '🗺️' },
-    { label: 'Live Small-Group Sessions', emoji: '📹' },
+    { label: 'Live Online Sessions', emoji: '📹' },
     { label: 'Coimbatore-Based | Pan-India Online', emoji: '🌍' },
   ];
 

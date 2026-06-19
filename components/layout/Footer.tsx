@@ -3,14 +3,31 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 
 export default function Footer() {
+  const pathname = usePathname();
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '918122988890';
   
+  if (pathname.startsWith('/admin-portal')) return null;
+
   return (
-    <footer className="relative bg-brand-green text-white pt-16 pb-8 overflow-hidden">
-      {/* No wave top border divider */}
+    <footer className="relative bg-brand-green text-white pt-16 pb-8">
+      {/* Wave SVG separator pointing upwards */}
+      <div className="absolute top-0 left-0 w-full leading-none -translate-y-[99%] z-0">
+        <svg
+          className="block w-full h-[40px] sm:h-[80px]"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="#1B6B2E"
+            d="M0,160L48,160C96,160,192,160,288,144C384,128,480,96,576,90.7C672,85,768,107,864,138.7C960,171,1056,213,1152,208C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+          ></path>
+        </svg>
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -26,7 +43,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-white/90 text-sm font-inter leading-relaxed">
-              Explore Words. Speak Confidently. Shine Bright! Sound Safari Academy provides premium small-group language coaching in Phonics, Spelling, and Public Speaking for children aged 5–15.
+              Explore Words. Speak Confidently. Shine Bright! Sound Safari Academy provides premium live online language coaching in Phonics, Spelling, and Public Speaking for children aged 5–15.
             </p>
             <p className="text-white/70 text-xs font-inter leading-relaxed mt-1">
               Empowering young readers across India — founded in Coimbatore
@@ -50,6 +67,11 @@ export default function Footer() {
               <li>
                 <Link href="/courses/public-speaking" className="hover:text-brand-gold hover:underline transition">
                   Public Speaking
+                </Link>
+              </li>
+              <li>
+                <Link href="/courses/all-in-one-crash-course" className="hover:text-brand-gold hover:underline transition">
+                  All-in-One Crash Course
                 </Link>
               </li>
               <li>
@@ -123,7 +145,7 @@ export default function Footer() {
             </div>
             <div className="flex items-start gap-3">
               <Clock className="w-5 h-5 text-brand-gold shrink-0 mt-0.5" />
-              <span>Daily: 9 AM – 9 PM<br />Holidays: 10 AM – 6 PM</span>
+              <span>Daily: 9 AM – 9 PM</span>
             </div>
           </div>
         </div>
@@ -136,7 +158,7 @@ export default function Footer() {
           <a href="mailto:soundsafariacademy@gmail.com" className="underline hover:text-white/80">
             soundsafariacademy@gmail.com
           </a>
-          {' '}| Open Daily 9 AM – 9 PM (Holidays 10 AM – 6 PM)
+          {' '}| Open Daily 9 AM – 9 PM
         </p>
 
         {/* Bottom footer divider */}

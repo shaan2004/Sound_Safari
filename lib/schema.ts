@@ -29,12 +29,6 @@ export function getOrganizationSchema() {
         opens: '09:00',
         closes: '21:00',
       },
-      {
-        '@type': 'OpeningHoursSpecification',
-        description: 'Public Holidays',
-        opens: '10:00',
-        closes: '18:00',
-      },
     ],
     contactPoint: {
       '@type': 'ContactPoint',

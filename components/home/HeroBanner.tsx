@@ -181,7 +181,7 @@ export default function HeroBanner() {
 
             {/* Sub-headline */}
             <p className="font-inter text-gray-600 text-[16px] leading-relaxed max-w-[420px]">
-              Live small-group coaching in Phonics, Spelling & Public Speaking —
+              Live online coaching in Phonics, Spelling & Public Speaking —
               custom-tailored just for your child&apos;s unique adventure.
             </p>
 

@@ -21,7 +21,7 @@ export default function OurMethod() {
       num: '3',
       emoji: '🚀',
       title: 'Start Your Adventure!',
-      description: 'Log in for exciting weekly live small-group sessions packed with word quests, interactive games, and confidence building!',
+      description: 'Log in for exciting weekly live online sessions packed with word quests, interactive games, and confidence building!',
     },
   ];
 

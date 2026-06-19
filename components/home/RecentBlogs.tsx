@@ -1,23 +1,54 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
-import { articles } from '@/lib/blogData';
+import dbConnect from '@/lib/db';
+import { BlogPost } from '@/models/BlogPost';
 
 const categoryConfig: Record<string, { label: string; emoji: string; pill: string }> = {
-  phonics: { label: 'Phonics & Reading', emoji: '📚', pill: 'category-pill category-pill-phonics' },
-  spelling: { label: 'Spelling Help', emoji: '✏️', pill: 'category-pill category-pill-spelling' },
-  speaking: { label: 'Speaking Confidence', emoji: '🎤', pill: 'category-pill category-pill-speaking' },
+  'phonics-reading': { label: 'Phonics & Reading', emoji: '📚', pill: 'category-pill category-pill-phonics' },
+  'spelling-rules': { label: 'Spelling Help', emoji: '✏️', pill: 'category-pill category-pill-spelling' },
+  'public-speaking': { label: 'Speaking Confidence', emoji: '🎤', pill: 'category-pill category-pill-speaking' },
 };
 
-export default function RecentBlogs() {
-  // Get the 3 most recent articles by publishDate
-  const recentArticles = [...articles]
-    .sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime())
-    .slice(0, 3);
+export default async function RecentBlogs() {
+  await dbConnect();
+  const recentArticles = await BlogPost.find({ status: 'Published' })
+    .sort({ publishDate: -1 })
+    .limit(3)
+    .lean();
 
   return (
-    <section className="py-20 bg-[#6B4226] relative overflow-hidden">
+    <section className="py-20 bg-[#6B4226] relative overflow-x-clip">
+      {/* Wave SVG separator pointing upwards at the top */}
+      <div className="absolute top-0 left-0 w-full leading-none -translate-y-[99%] z-0 select-none pointer-events-none">
+        <svg
+          className="block w-full h-[40px] sm:h-[60px]"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="#6B4226"
+            d="M0,160L48,160C96,160,192,160,288,144C384,128,480,96,576,90.7C672,85,768,107,864,138.7C960,171,1056,213,1152,208C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+          ></path>
+        </svg>
+      </div>
+
+      {/* Wave SVG separator pointing downwards at the bottom */}
+      <div className="absolute bottom-0 left-0 w-full leading-none translate-y-[99%] z-10 select-none pointer-events-none">
+        <svg
+          className="block w-full h-[40px] sm:h-[60px]"
+          style={{ transform: 'scaleY(-1)' }}
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 320"
+          preserveAspectRatio="none"
+        >
+          <path
+            fill="#6B4226"
+            d="M0,160L48,160C96,160,192,160,288,144C384,128,480,96,576,90.7C672,85,768,107,864,138.7C960,171,1056,213,1152,208C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
+          ></path>
+        </svg>
+      </div>
+
       {/* Subtle texture */}
       <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMSIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwwLjAzKSIvPjwvc3ZnPg==')] pointer-events-none" />
 
@@ -38,26 +69,33 @@ export default function RecentBlogs() {
             .hide-scrollbar::-webkit-scrollbar { display: none; }
             .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
           `}</style>
-          {recentArticles.map((article) => {
-            const config = categoryConfig[article.category];
+          {recentArticles.map((article: any) => {
+            const config = categoryConfig[article.courseCategory];
             const barColor =
-              article.category === 'phonics'
+              article.courseCategory === 'phonics-reading'
                 ? 'bg-brand-navy'
-                : article.category === 'spelling'
+                : article.courseCategory === 'spelling-rules'
                 ? 'bg-brand-green'
                 : 'bg-brand-orange';
 
             return (
               <article
-                key={article.slug}
+                key={article._id.toString()}
                 className="bg-white/10 backdrop-blur-sm rounded-3xl border border-white/10 shadow-lg hover:shadow-2xl hover:bg-white/15 transition-all duration-300 flex flex-col overflow-hidden group min-w-[280px] w-[85vw] sm:w-[350px] md:w-auto md:min-w-0 shrink-0 snap-center"
               >
                 {/* Colored top bar */}
                 <div className={`h-2 w-full ${barColor}`} />
+
+                {article.featuredImage && (
+                  <div className="relative w-full h-48 sm:h-52 overflow-hidden shrink-0 bg-black/20">
+                    <img src={article.featuredImage} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100" />
+                  </div>
+                )}
+
                 <div className="p-5 sm:p-6 flex flex-col flex-grow">
                   <div className="flex items-center gap-3 mb-4">
                     <span className="text-[10px] sm:text-xs font-inter font-semibold text-white/70 bg-white/10 px-2 py-1 rounded-full whitespace-nowrap">
-                      {config.emoji} {config.label}
+                      {config?.emoji} {config?.label}
                     </span>
                     <span className="font-inter text-[10px] sm:text-xs text-white/50 shrink-0">{article.readTime} min</span>
                   </div>

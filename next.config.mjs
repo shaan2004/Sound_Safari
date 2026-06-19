@@ -6,6 +6,9 @@ const nextConfig = {
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  experimental: {
+    serverComponentsExternalPackages: ['mongoose']
+  }
 };
 
 export default nextConfig;
