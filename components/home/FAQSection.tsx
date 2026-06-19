@@ -56,7 +56,7 @@ export default function FAQSection() {
     <section className="py-20 bg-white relative border-b-2 border-brand-brown/10">
 
       {/* Monkey mascot bridging from the Blog section above */}
-      <div className="absolute top-0 right-4 md:right-12 lg:right-32 z-30 pointer-events-none">
+      <div className="absolute top-[21.7px] lg:top-[21.7px] right-4 md:right-12 lg:right-32 z-30 pointer-events-none">
         {/* Mobile Monkey */}
         <MascotImage
           src="/mascots/Monkey.lottie"

@@ -42,7 +42,7 @@ export default function AdminLogin() {
     <div className="min-h-screen bg-brand-bg flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-3xl shadow-xl border border-brand-navy/10">
         <div className="text-center">
-          <Image src="/Sound_Safari_Logo.png" alt="Sound Safari Logo" width={120} height={120} className="mx-auto" />
+          <Image src="/logo.png" alt="Sound Safari Logo" width={120} height={120} className="mx-auto" />
           <h2 className="mt-6 font-sniglet text-3xl font-bold text-brand-navy">Admin Portal</h2>
           <p className="mt-2 text-sm text-gray-600 font-inter">Sign in to manage your blog and enquiries</p>
         </div>

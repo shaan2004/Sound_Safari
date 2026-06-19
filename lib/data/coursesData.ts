@@ -240,7 +240,7 @@ export const coursesData: Record<string, CourseData> = {
         alt: 'Milo the Monkey hanging from a branch',
         width: 160,
         height: 260,
-        containerClass: 'absolute -top-24 right-4 lg:right-8 z-10 pointer-events-none hidden md:block',
+        containerClass: 'absolute -top-8 right-24 lg:right-32 z-10 pointer-events-none hidden md:block',
         className: '',
         animation: 'bounce',
       },
