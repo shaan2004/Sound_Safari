@@ -33,7 +33,7 @@ const faqs: FAQItem[] = [
   },
   {
     question: "What if my child misses a session?",
-    answer: "We offer flexible scheduling. If you notify us at least 24 hours in advance of a conflict, we will gladly reschedule the class for another time at no extra charge.",
+    answer: "⁠if child misses the session, notes and voice msg will be sent to parents from teacher , if it’s long leave more than a week then extra classes will be given to compensate.",
   },
   {
     question: "How are levels determined?",
