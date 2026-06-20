@@ -59,31 +59,31 @@ function CTABanner() {
 function ArticleCard({ article }: { article: any }) {
   const config = categoryConfig[article.courseCategory];
   return (
-    <article className="bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group min-w-[270px] w-[80vw] sm:w-[350px] md:w-auto md:min-w-0 shrink-0 snap-center">
+    <article className="w-full bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
       {/* Coloured top bar */}
-      <div className={`h-2 w-full ${article.courseCategory === 'phonics-reading' ? 'bg-brand-navy' : article.courseCategory === 'spelling-rules' ? 'bg-brand-green' : article.courseCategory === 'public-speaking' ? 'bg-brand-orange' : 'bg-brand-gold'}`} />
+      <div className={`h-1.5 sm:h-2 w-full ${article.courseCategory === 'phonics-reading' ? 'bg-brand-navy' : article.courseCategory === 'spelling-rules' ? 'bg-brand-green' : article.courseCategory === 'public-speaking' ? 'bg-brand-orange' : 'bg-brand-gold'}`} />
       
       {article.featuredImage && (
-        <div className="relative w-full h-40 sm:h-48 overflow-hidden bg-gray-50 shrink-0 border-b border-gray-100">
+        <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] md:h-48 overflow-hidden bg-gray-50 shrink-0 border-b border-gray-100">
           <img src={article.featuredImage} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         </div>
       )}
 
-      <div className="p-4 sm:p-6 flex flex-col flex-grow">
-        <div className="flex items-center gap-3 mb-3">
-          <span className={`${config.pill} text-[10px] px-2 py-0.5 sm:text-xs sm:px-3 sm:py-1`}>{config.emoji} {config.label}</span>
-          <span className="font-inter text-[10px] sm:text-xs text-gray-400">{article.readTime} min read</span>
+      <div className="p-3 sm:p-6 flex flex-col flex-grow">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-2 sm:mb-3">
+          <span className={`${config.pill} text-[9px] sm:text-xs px-1.5 py-0.5 sm:px-3 sm:py-1`}>{config.emoji} {config.label}</span>
+          <span className="font-inter text-[9px] sm:text-xs text-gray-400 shrink-0">{article.readTime} min read</span>
         </div>
-        <h3 className="font-sniglet font-bold text-sm sm:text-lg text-brand-navy mb-2 sm:mb-3 leading-snug group-hover:text-brand-orange transition-colors">
+        <h3 className="font-sniglet font-bold text-xs sm:text-lg text-brand-navy mb-1.5 sm:mb-3 leading-snug group-hover:text-brand-orange transition-colors line-clamp-2">
           {article.title}
         </h3>
-        <p className="font-inter text-gray-600 text-[11px] sm:text-sm leading-relaxed mb-4 sm:mb-6 flex-grow line-clamp-2">
+        <p className="font-inter text-gray-600 text-[10px] sm:text-sm leading-relaxed mb-3 sm:mb-6 flex-grow line-clamp-2">
           {article.metaDescription}
         </p>
-        <div className="mt-auto pt-3 sm:pt-4 border-t border-gray-100">
+        <div className="mt-auto pt-2.5 sm:pt-4 border-t border-gray-100">
           <Link
             href={`/blog/${article.slug}`}
-            className="font-inter font-semibold text-xs sm:text-sm text-brand-navy hover:text-brand-orange hover:underline"
+            className="font-inter font-semibold text-[10px] sm:text-sm text-brand-navy hover:text-brand-orange hover:underline"
           >
             Read Article →
           </Link>
@@ -96,11 +96,6 @@ function ArticleCard({ article }: { article: any }) {
 export default async function BlogPage() {
   await dbConnect();
   const allArticles = await BlogPost.find({ status: 'Published' }).sort({ publishDate: -1 }).lean();
-
-  const phonicsArticles = allArticles.filter((a) => a.courseCategory === 'phonics-reading');
-  const spellingArticles = allArticles.filter((a) => a.courseCategory === 'spelling-rules');
-  const speakingArticles = allArticles.filter((a) => a.courseCategory === 'public-speaking');
-  const crashCourseArticles = allArticles.filter((a) => a.courseCategory === 'all-in-one-crash-course');
 
   return (
     <>
@@ -128,67 +123,16 @@ export default async function BlogPage() {
         </div>
       </section>
 
-      {/* Phonics Section */}
-      {phonicsArticles.length > 0 && (
-        <SectionWrapper className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-sniglet font-bold text-2xl text-brand-navy mb-2">
-              📚 <span className="text-highlight">Phonics &amp; Reading</span>
-            </h2>
-            <p className="font-inter text-gray-500 text-sm mb-8">Help your child decode words and read with confidence.</p>
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-6 pb-6 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 hide-scrollbar px-4 sm:px-6 md:px-0 -mx-4 sm:-mx-6 md:mx-0">
-              {phonicsArticles.map((a: any) => <ArticleCard key={a._id.toString()} article={a} />)}
-            </div>
+      {/* Main Blog Feed */}
+      <SectionWrapper className="py-12 sm:py-16 bg-brand-bg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
+            {allArticles.map((article: any) => (
+              <ArticleCard key={article._id.toString()} article={article} />
+            ))}
           </div>
-        </SectionWrapper>
-      )}
-
-
-      {/* Spelling Section */}
-      {spellingArticles.length > 0 && (
-        <SectionWrapper className="py-16 bg-brand-bg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-sniglet font-bold text-2xl text-brand-green mb-2">
-              ✏️ <span className="text-highlight-green">Spelling Help</span>
-            </h2>
-            <p className="font-inter text-gray-500 text-sm mb-8">Fix common spelling struggles with rules that actually stick.</p>
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-6 pb-6 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 hide-scrollbar px-4 sm:px-6 md:px-0 -mx-4 sm:-mx-6 md:mx-0">
-              {spellingArticles.map((a: any) => <ArticleCard key={a._id.toString()} article={a} />)}
-            </div>
-          </div>
-        </SectionWrapper>
-      )}
-
-
-      {/* Speaking Section */}
-      {speakingArticles.length > 0 && (
-        <SectionWrapper className="py-16 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-sniglet font-bold text-2xl text-brand-orange mb-2">
-              🎤 <span className="text-highlight-orange">Speaking Confidence</span>
-            </h2>
-            <p className="font-inter text-gray-500 text-sm mb-8">Build your child&apos;s voice, one gentle step at a time.</p>
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-6 pb-6 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 hide-scrollbar px-4 sm:px-6 md:px-0 -mx-4 sm:-mx-6 md:mx-0">
-              {speakingArticles.map((a: any) => <ArticleCard key={a._id.toString()} article={a} />)}
-            </div>
-          </div>
-        </SectionWrapper>
-      )}
-
-      {/* Crash Course Section */}
-      {crashCourseArticles.length > 0 && (
-        <SectionWrapper className="py-16 bg-brand-bg">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="font-sniglet font-bold text-2xl text-brand-navy mb-2">
-              🚀 <span className="text-brand-gold">Crash Course Mastery</span>
-            </h2>
-            <p className="font-inter text-gray-500 text-sm mb-8">Intensive guides combining phonics, spelling, and speaking.</p>
-            <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-6 pb-6 md:grid md:grid-cols-3 md:overflow-visible md:pb-0 hide-scrollbar px-4 sm:px-6 md:px-0 -mx-4 sm:-mx-6 md:mx-0">
-              {crashCourseArticles.map((a: any) => <ArticleCard key={a._id.toString()} article={a} />)}
-            </div>
-          </div>
-        </SectionWrapper>
-      )}
+        </div>
+      </SectionWrapper>
 
       {/* Final CTA */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
