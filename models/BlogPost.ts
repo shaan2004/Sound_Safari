@@ -51,4 +51,6 @@ const BlogPostSchema: Schema<IBlogPost> = new Schema(
   }
 );
 
+BlogPostSchema.index({ status: 1, publishDate: -1 });
+
 export const BlogPost: Model<IBlogPost> = mongoose.models.BlogPost || mongoose.model<IBlogPost>('BlogPost', BlogPostSchema);

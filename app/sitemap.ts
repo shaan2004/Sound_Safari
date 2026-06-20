@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import dbConnect from '@/lib/db';
 import { BlogPost } from '@/models/BlogPost';
 
+export const revalidate = 86400; // Cache sitemap for 24 hours
+
 const BASE = 'https://soundsafariacademy.com';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

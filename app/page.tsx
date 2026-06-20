@@ -11,6 +11,8 @@ import BottomCTA from '@/components/home/BottomCTA';
 import SectionWrapper from '@/components/common/SectionWrapper';
 import { getFAQPageSchema } from '@/lib/schema';
 
+export const revalidate = 3600; // ISR: Revalidate every hour
+
 export const metadata: Metadata = {
   title: 'Online Phonics, Spelling & Public Speaking Classes for Kids',
   description:
