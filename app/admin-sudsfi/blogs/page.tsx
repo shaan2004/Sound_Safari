@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { FileEdit, Trash2, Plus, Globe, FileDown } from 'lucide-react';
+import { FileEdit, Trash2, Plus, Globe, FileDown, ChevronDown } from 'lucide-react';
 
 export default function AdminBlogList() {
   const [blogs, setBlogs] = useState<any[]>([]);
@@ -27,8 +27,7 @@ export default function AdminBlogList() {
     fetchBlogs();
   }, []);
 
-  const toggleStatus = async (id: string, currentStatus: string) => {
-    const newStatus = currentStatus === 'Draft' ? 'Published' : 'Draft';
+  const updateStatus = async (id: string, newStatus: string) => {
     try {
       await fetch(`/api/admin/blogs/${id}`, {
         method: 'PUT',
@@ -56,7 +55,7 @@ export default function AdminBlogList() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <h1 className="text-2xl font-bold font-sniglet text-brand-navy">Blog Posts</h1>
         <Link
-          href="/admin-portal/blogs/new"
+          href="/admin-sudsfi/blogs/new"
           className="flex items-center gap-2 bg-brand-orange text-white px-4 py-2 rounded-xl font-inter font-semibold hover:bg-[#E55A00] transition"
         >
           <Plus className="w-4 h-4" />
@@ -90,17 +89,23 @@ export default function AdminBlogList() {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <button
-                        onClick={() => toggleStatus(blog._id, blog.status)}
-                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
-                          blog.status === 'Published'
-                            ? 'bg-brand-green/10 text-brand-green hover:bg-brand-green/20'
-                            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                        }`}
-                      >
-                        {blog.status === 'Published' ? <Globe className="w-3.5 h-3.5" /> : <FileDown className="w-3.5 h-3.5" />}
-                        {blog.status}
-                      </button>
+                      <div className="relative inline-block select-none">
+                        <select
+                          value={blog.status}
+                          onChange={(e) => updateStatus(blog._id, e.target.value)}
+                          className={`appearance-none cursor-pointer pl-3 pr-8 py-1.5 rounded-full text-xs font-bold transition-colors border focus:outline-none focus:ring-2 focus:ring-brand-orange/40 ${
+                            blog.status === 'Published'
+                              ? 'bg-brand-green/10 text-brand-green border-brand-green/20 hover:bg-brand-green/20'
+                              : 'bg-gray-100 text-gray-600 border-gray-200 hover:bg-gray-200'
+                          }`}
+                        >
+                          <option value="Draft">DRAFT</option>
+                          <option value="Published">PUBLISHED</option>
+                        </select>
+                        <span className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-current">
+                          <ChevronDown className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
                     </td>
                     <td className="px-6 py-4 text-gray-500">
                       {new Date(blog.publishDate).toLocaleDateString()}
@@ -108,7 +113,7 @@ export default function AdminBlogList() {
                     <td className="px-6 py-4 text-right">
                       <div className="flex justify-end gap-2">
                         <Link
-                          href={`/admin-portal/blogs/${blog._id}`}
+                          href={`/admin-sudsfi/blogs/${blog._id}`}
                           className="p-2 text-brand-navy hover:bg-brand-navy/10 rounded-lg transition"
                           title="Edit"
                         >

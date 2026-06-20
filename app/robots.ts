@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/admin-portal/', '/admin-portal/*'],
+      disallow: ['/api/', '/admin-sudsfi/', '/admin-sudsfi/*'],
     },
     sitemap: 'https://soundsafariacademy.com/sitemap.xml',
   };

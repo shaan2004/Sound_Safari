@@ -8,7 +8,7 @@ export function getOrganizationSchema() {
     '@type': ['Organization', 'LocalBusiness', 'EducationalOrganization'],
     name: 'Sound Safari Academy',
     url: defaultUrl,
-    logo: `${defaultUrl}/logo.png`,
+    logo: `${defaultUrl}/ssa_logo.png`,
     image: `${defaultUrl}/og-image.jpg`,
     description:
       'Sound Safari Academy is an immersive online learning platform offering live 1-on-1 coaching in Phonics Reading, Spelling Rules, and Public Speaking for children aged 5–15.',
@@ -182,7 +182,7 @@ export function getBlogPostingSchema(article: {
       name: 'Sound Safari Academy',
       logo: {
         '@type': 'ImageObject',
-        url: `${defaultUrl}/logo.png`,
+        url: `${defaultUrl}/ssa_logo.png`,
       },
     },
     mainEntityOfPage: {

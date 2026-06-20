@@ -302,7 +302,7 @@ export const coursesData: Record<string, CourseData> = {
       themeColor: 'text-brand-navy',
       highlightColor: 'text-brand-gold',
       bgGradientFrom: 'from-brand-gold/15',
-      mascotSrc: '/mascots/blog_hero.png',
+      mascotSrc: '/mascots/all-in-one.png',
       mascotAlt: 'Sound Safari Mascot Group — All-in-One Crash Course',
       mascotStyle: 'translate-y-2',
     },

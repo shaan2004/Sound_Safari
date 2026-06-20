@@ -6,10 +6,12 @@ import { X } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import toast from 'react-hot-toast';
+import { usePathname } from 'next/navigation';
 import { enquirySchema, EnquiryInput } from '@/lib/validations';
 import MascotImage from './MascotImage';
 
 export default function EnquiryPopup() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -128,6 +130,10 @@ export default function EnquiryPopup() {
       toast.error('❌ Failed to register enquiry. Please try again!');
     }
   };
+
+  if (pathname.startsWith('/admin-sudsfi')) {
+    return null;
+  }
 
   return (
     <AnimatePresence>

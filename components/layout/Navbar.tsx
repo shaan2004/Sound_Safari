@@ -58,7 +58,7 @@ export default function Navbar() {
     { name: 'Contact', href: '/contact' },
   ];
 
-  if (pathname.startsWith('/admin-portal')) return null;
+  if (pathname.startsWith('/admin-sudsfi')) return null;
 
   return (
     <>
@@ -81,7 +81,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center focus:ring-2 focus:ring-brand-navy rounded-xl -ml-2">
           <Image
-            src="/logo.png"
+            src="/ssa_logo.png"
             alt="Sound Safari Academy Logo"
             width={120}
             height={120}

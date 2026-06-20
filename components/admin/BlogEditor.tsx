@@ -92,7 +92,7 @@ export default function BlogEditor({ initialData, isEdit }: BlogEditorProps) {
 
       const data = await res.json();
       if (res.ok) {
-        router.push('/admin-portal/blogs');
+        router.push('/admin-sudsfi/blogs');
         router.refresh();
       } else {
         setError(data.error || 'Failed to save blog');

@@ -23,8 +23,15 @@ const itemVariants = {
   },
 };
 
+import { usePathname } from 'next/navigation';
+
 export default function SocialFloat() {
+  const pathname = usePathname();
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '918122988890';
+
+  if (pathname.startsWith('/admin-sudsfi')) {
+    return null;
+  }
   
   const socials = [
     {

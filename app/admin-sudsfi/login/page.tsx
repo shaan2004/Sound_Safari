@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function AdminLogin() {
   const [username, setUsername] = useState('');
@@ -26,7 +27,7 @@ export default function AdminLogin() {
       const data = await res.json();
 
       if (res.ok) {
-        router.push('/admin-portal');
+        router.push('/admin-sudsfi');
         router.refresh(); // Force a refresh to update middleware state
       } else {
         setError(data.message || 'Login failed');
@@ -42,7 +43,7 @@ export default function AdminLogin() {
     <div className="min-h-screen bg-brand-bg flex items-center justify-center px-4 py-12">
       <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-3xl shadow-xl border border-brand-navy/10">
         <div className="text-center">
-          <Image src="/logo.png" alt="Sound Safari Logo" width={120} height={120} className="mx-auto" />
+          <Image src="/ssa_logo.png" alt="Sound Safari Logo" width={120} height={120} className="mx-auto" />
           <h2 className="mt-6 font-sniglet text-3xl font-bold text-brand-navy">Admin Portal</h2>
           <p className="mt-2 text-sm text-gray-600 font-inter">Sign in to manage your blog and enquiries</p>
         </div>
@@ -85,6 +86,15 @@ export default function AdminLogin() {
             {isLoading ? 'Signing in...' : 'Sign In 🦁'}
           </button>
         </form>
+
+        <div className="text-center mt-4 border-t border-gray-100 pt-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-navy hover:text-brand-orange transition-colors font-inter"
+          >
+            ← Back to Homepage
+          </Link>
+        </div>
       </div>
     </div>
   );

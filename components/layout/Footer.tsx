@@ -10,7 +10,7 @@ export default function Footer() {
   const pathname = usePathname();
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '918122988890';
   
-  if (pathname.startsWith('/admin-portal')) return null;
+  if (pathname.startsWith('/admin-sudsfi')) return null;
 
   return (
     <footer className="relative bg-brand-green text-white pt-16 pb-8">
@@ -35,7 +35,7 @@ export default function Footer() {
           <div className="space-y-4">
             <Link href="/" className="inline-block bg-white p-2.5 rounded-2xl">
               <Image
-                src="/logo.png"
+                src="/ssa_logo.png"
                 alt="Sound Safari Academy"
                 width={150}
                 height={50}
