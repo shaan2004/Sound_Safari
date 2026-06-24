@@ -1,0 +1,18 @@
+# Sound Safari Academy
+
+Interactive online phonics classes, spelling rules programs, and public speaking coaching for kids aged 5 to 15 years. Guided live by certified safari coaches.
+
+## Key Pages
+
+- [Home](https://soundsafariacademy.com/): Overview of our academy, interactive program levels, and testimonials.
+- [About Us](https://soundsafariacademy.com/about): Our mission, methodology, and coaching philosophy.
+- [Courses](https://soundsafariacademy.com/courses): Our complete syllabus and level breakdown.
+- [Blog](https://soundsafariacademy.com/blog): Free expert guides and resources for parents.
+- [Contact Us](https://soundsafariacademy.com/contact): Book a free 1-on-1 language assessment.
+
+## Courses & Curriculum
+
+- [Level 1: Phonics Foundation](https://soundsafariacademy.com/courses/phonics-reading): 6-month daily course covering letter sounds, blending, sentence reading, and pronunciation.
+- [Level 2: Spelling Rules](https://soundsafariacademy.com/courses/spelling-rules): 4-month daily course covering 20 essential spelling rules, syllable patterns, and spelling confidence without rote memorisation.
+- [Level 3: Public Speaking](https://soundsafariacademy.com/courses/public-speaking): 3-month daily course focusing on vocal delivery, stage confidence, grammar, and eloquent spoken structures.
+- [All-in-One Crash Course](https://soundsafariacademy.com/courses/all-in-one-crash-course): 8-month intensive combined curriculum covering all three courses.

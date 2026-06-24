@@ -122,7 +122,7 @@ export default function CoursePage({ params }: { params: { slug: string } }) {
               <Clock className="w-6 h-6 text-brand-navy shrink-0" />
               <div>
                 <p className="text-[11px] text-gray-400 font-inter uppercase font-semibold">Duration</p>
-                <p className="font-sniglet font-bold text-brand-navy text-sm sm:text-base">8-Month Course</p>
+                <p className="font-sniglet font-bold text-brand-navy text-sm sm:text-base">{course.duration || '8-Month Course'}</p>
               </div>
             </div>
 

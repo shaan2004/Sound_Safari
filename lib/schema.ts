@@ -37,9 +37,8 @@ export function getOrganizationSchema() {
       availableLanguage: ['English', 'Tamil'],
     },
     sameAs: [
-      'https://www.facebook.com/soundsafariacademy',
-      'https://www.instagram.com/soundsafariacademy',
-      'https://twitter.com/soundsafari',
+      'https://www.facebook.com/share/182seaueHb/?mibextid=wwXIfr',
+      'https://www.instagram.com/_sound_safari_academy?utm_source=qr',
       `https://wa.me/${whatsappNumber}`,
     ],
     hasOfferCatalog: {

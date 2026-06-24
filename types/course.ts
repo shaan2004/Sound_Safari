@@ -10,6 +10,7 @@ export interface CoursePillar {
 
 export interface CourseData {
   slug: string;
+  duration?: string;
   metadata: {
     title: string;
     description: string;

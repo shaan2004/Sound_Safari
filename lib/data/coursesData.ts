@@ -3,6 +3,7 @@ import { CourseData } from '@/types/course';
 export const coursesData: Record<string, CourseData> = {
   'phonics-reading': {
     slug: 'phonics-reading',
+    duration: '6-Month Course',
     metadata: {
       title: 'Level 1 – Phonics Foundation | Sound Safari Academy',
       description: 'Learn letter sounds, blending, and decoding with Level 1: Phonics Foundation. Live online classes aged 5–15. 6-month program.',
@@ -90,6 +91,7 @@ export const coursesData: Record<string, CourseData> = {
   },
   'spelling-rules': {
     slug: 'spelling-rules',
+    duration: '4-Month Course',
     metadata: {
       title: 'Level 2 – Spelling Rules | Sound Safari Academy',
       description: 'Master 20 essential spelling rules with Level 2: Spelling Rules. Live online classes aged 5–15. 4-month program.',
@@ -186,6 +188,7 @@ export const coursesData: Record<string, CourseData> = {
   },
   'public-speaking': {
     slug: 'public-speaking',
+    duration: '3-Month Course',
     metadata: {
       title: 'Level 3 – Public Speaking | Sound Safari Academy',
       description: 'Develop confident speaking, grammar, and advanced reading with Level 3: Public Speaking. Live online classes aged 5–15. 3-month program.',
@@ -282,6 +285,7 @@ export const coursesData: Record<string, CourseData> = {
   },
   'all-in-one-crash-course': {
     slug: 'all-in-one-crash-course',
+    duration: '8-Month Course',
     metadata: {
       title: 'All-in-One Crash Course | Sound Safari Academy',
       description: 'Master Phonics, Spelling, and Public Speaking with our All-in-One Crash Course. Live online classes aged 5–15. 8-month intensive program.',

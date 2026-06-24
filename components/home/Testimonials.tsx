@@ -6,35 +6,35 @@ import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 
 const testimonials = [
   {
-    quote: "My daughter Kiara looked forward to Ellie's word quests every week! Her phonics reading score improved dramatically in just 2 months.",
-    parentName: "Priya",
-    childInfo: "Kiara's Mom, Age 6",
+    quote: "We were worried about Kavin's English pronunciation, but the teachers at Sound Safari are incredibly patient and friendly. In just a few weeks of live Phonics classes, he went from guessing words to reading full sentences on his own. Excellent teaching!",
+    parentName: "Sundar",
+    childInfo: "Kavin's Dad, Age 6",
     rating: 5,
-    initial: "P",
+    initial: "S",
     color: "bg-brand-navy",
   },
   {
-    quote: "The spelling safari was a game changer. Gracie the giraffe helped Rohan remember complex spelling rules easily without dry, boring lists.",
-    parentName: "Vikram",
-    childInfo: "Rohan's Dad, Age 8",
+    quote: "Yazhini used to struggle with spelling reversals and rote memorization. The Spelling Rules course makes learning so logical and fun. The coaches are extremely supportive, and she can now write long words accurately without any fear.",
+    parentName: "Revathi",
+    childInfo: "Yazhini's Mom, Age 8",
     rating: 5,
-    initial: "V",
+    initial: "R",
     color: "bg-brand-green",
   },
   {
-    quote: "Milo the monkey gave Aarav the courage to speak in front of his class. The live online coaching is incredibly interactive and helpful.",
-    parentName: "Anjali",
-    childInfo: "Aarav's Mom, Age 10",
+    quote: "Tharun was very shy and hesitated to speak in public. The coaching he received in the Public Speaking level was outstanding. The trainers encourage kids to express themselves freely. Today, he speaks with great confidence and clear grammar.",
+    parentName: "Karthik",
+    childInfo: "Tharun's Dad, Age 10",
     rating: 5,
-    initial: "A",
+    initial: "K",
     color: "bg-brand-orange",
   },
   {
-    quote: "Outstanding progress! The coaches are patient, and the Google Meet format is highly convenient. My son is finally reading books on his own.",
-    parentName: "Rajesh",
-    childInfo: "Dev's Dad, Age 7",
+    quote: "Enrolling Adhithya in the 8-month All-in-One Crash Course is the best decision we made. Combining Phonics, Spelling, and Speaking into a structured program is highly effective. The coaches are professional and the progress has been amazing!",
+    parentName: "Meenakshi",
+    childInfo: "Adhithya's Mom, Age 7",
     rating: 5,
-    initial: "R",
+    initial: "M",
     color: "bg-brand-gold",
   },
 ];
@@ -87,17 +87,6 @@ export default function Testimonials() {
 
   return (
     <section className="py-20 bg-brand-bg relative overflow-hidden">
-      {/* Wave divider - Top */}
-      <div className="absolute top-0 left-0 right-0 w-full overflow-hidden leading-none z-10 rotate-180">
-        <svg
-          className="relative block w-full h-[25px] text-white fill-current"
-          viewBox="0 0 1200 120"
-          preserveAspectRatio="none"
-        >
-          <path d="M0,0V46.29c47.79-22.2,103.59-32.17,158-29.45,70.36,3.53,136.46,28.75,200.75,50.77C429.12,91,501,115,573,115c71.49,0,143.39-23.75,214.25-47.39,63.37-21.13,128.53-45.34,197.25-48.41,56.2-2.51,113.3,7.61,160.5,30V0Z" />
-        </svg>
-      </div>
-
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 text-center">
         
         {/* Title */}

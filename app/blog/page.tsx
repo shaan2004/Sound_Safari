@@ -62,7 +62,7 @@ function ArticleCard({ article }: { article: any }) {
     <article className="w-full bg-white rounded-2xl sm:rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
       {/* Coloured top bar */}
       <div className={`h-1.5 sm:h-2 w-full ${article.courseCategory === 'phonics-reading' ? 'bg-brand-navy' : article.courseCategory === 'spelling-rules' ? 'bg-brand-green' : article.courseCategory === 'public-speaking' ? 'bg-brand-orange' : 'bg-brand-gold'}`} />
-      
+
       {article.featuredImage && (
         <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] md:h-48 overflow-hidden bg-gray-50 shrink-0 border-b border-gray-100">
           <img src={article.featuredImage} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
@@ -105,9 +105,9 @@ export default async function BlogPage() {
       `}</style>
 
       {/* Hero */}
-      <section className="relative bg-[url('/mascots/all-in-one.png')] bg-cover bg-center bg-no-repeat pt-12 pb-24 sm:pt-16 sm:pb-32 lg:pt-20 lg:pb-44">
+      <section className="relative bg-[url('/mascots/blog_hero.png')] bg-cover bg-center bg-no-repeat pt-12 pb-24 sm:pt-16 sm:pb-32 lg:pt-20 lg:pb-44">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.6)_50%,rgba(255,255,255,0.1)_100%)]"></div>
-        
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
           <div className="flex justify-center gap-2 text-xs text-gray-700 font-semibold font-inter mb-2">
             <Link href="/" className="hover:text-brand-orange">Home</Link>

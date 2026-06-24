@@ -1,3 +1,4 @@
+import '../lib/polyfill';
 import mongoose, { Schema, Document, Model } from 'mongoose';
 
 export interface IBlogPost extends Document {

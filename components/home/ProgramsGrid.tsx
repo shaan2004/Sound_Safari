@@ -9,6 +9,7 @@ export default function ProgramsGrid() {
     {
       title: 'Phonics Foundation',
       age: 'Level 1',
+      duration: '6 Months',
       description: 'Learn letter sounds and blending. Read words and sentences fluently. Improve pronunciation and reading confidence with guided live online coaching.',
       icon: '/mascots/elephant_live.mp4',
       alt: 'Ellie the Elephant — Phonics Foundation course mascot',
@@ -22,6 +23,7 @@ export default function ProgramsGrid() {
     {
       title: 'Spelling Rules',
       age: 'Level 2',
+      duration: '4 Months',
       description: 'Master 20 essential spelling rules. Improve spelling accuracy and build confidence in reading and word formation without boring memorisation.',
       icon: '/mascots/Giraffe Nodding.lottie',
       alt: 'Gracie the Giraffe — Spelling Rules course mascot',
@@ -35,6 +37,7 @@ export default function ProgramsGrid() {
     {
       title: 'Public Speaking',
       age: 'Level 3',
+      duration: '3 Months',
       description: 'Develop confident speaking skills. Improve grammar, communication, and enhance advanced reading and comprehension abilities through live coaching.',
       icon: '/mascots/Hanging Monkey.lottie',
       alt: 'Milo the Monkey — Public Speaking course mascot',
@@ -96,7 +99,7 @@ export default function ProgramsGrid() {
                     👦 Ages 5–15
                   </span>
                   <span className="inline-block font-inter font-semibold text-xs px-2.5 py-1 rounded-full bg-gray-100 text-gray-600">
-                    📅 8 Months
+                    📅 {prog.duration}
                   </span>
                 </div>
 
