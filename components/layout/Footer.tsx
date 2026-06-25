@@ -37,8 +37,10 @@ export default function Footer() {
               <Image
                 src="/ssa_logo.png"
                 alt="Sound Safari Academy"
-                width={150}
-                height={50}
+                width={96}
+                height={120}
+                quality={70}
+                sizes="120px"
                 className="w-auto h-10 object-contain"
               />
             </Link>

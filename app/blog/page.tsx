@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import SectionWrapper from '@/components/common/SectionWrapper';
 import dbConnect from '@/lib/db';
 import { BlogPost } from '@/models/BlogPost';
@@ -65,7 +66,13 @@ function ArticleCard({ article }: { article: any }) {
 
       {article.featuredImage && (
         <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] md:h-48 overflow-hidden bg-gray-50 shrink-0 border-b border-gray-100">
-          <img src={article.featuredImage} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          <Image
+            src={`/api/blog/image/${article.slug}.png`}
+            alt={article.title}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+          />
         </div>
       )}
 

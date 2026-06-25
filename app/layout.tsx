@@ -89,8 +89,7 @@ export const metadata: Metadata = {
 };
 
 // Lazy load dynamic client components
-const SocialFloat = dynamic(() => import('@/components/common/SocialFloat'), { ssr: false });
-const EnquiryPopup = dynamic(() => import('@/components/common/EnquiryPopup'), { ssr: false });
+const FloatingUtilities = dynamic(() => import('@/components/common/FloatingUtilities'), { ssr: false });
 
 export default function RootLayout({
   children,
@@ -122,8 +121,7 @@ export default function RootLayout({
         <Footer />
         
         {/* Floating Utilities */}
-        <SocialFloat />
-        <EnquiryPopup />
+        <FloatingUtilities />
       </body>
     </html>
   );

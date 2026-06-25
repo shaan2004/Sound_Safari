@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import dbConnect from '@/lib/db';
 import { BlogPost } from '@/models/BlogPost';
 
@@ -88,7 +89,13 @@ export default async function RecentBlogs() {
 
                 {article.featuredImage && (
                   <div className="relative w-full h-48 sm:h-52 overflow-hidden shrink-0 bg-black/20">
-                    <img src={article.featuredImage} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100" />
+                    <Image
+                      src={`/api/blog/image/${article.slug}.png`}
+                      alt={article.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+                    />
                   </div>
                 )}
 

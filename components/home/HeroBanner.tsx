@@ -138,6 +138,8 @@ export default function HeroBanner() {
             width={1920}
             height={610}
             priority={true}
+            quality={60}
+            sizes="100vw"
             style={{ width: '100%', height: 'auto', objectFit: 'cover', objectPosition: 'top', mixBlendMode: 'multiply' }}
           />
         </div>
@@ -150,7 +152,8 @@ export default function HeroBanner() {
             width={280}
             height={420}
             priority={true}
-            sizes="(max-width:640px) 150px, (max-width:1024px) 150px, 280px"
+            quality={60}
+            sizes="(max-width: 640px) 120px, (max-width: 1024px) 150px, 280px"
             style={{ width: '100%', height: 'auto', objectFit: 'contain', objectPosition: 'bottom', mixBlendMode: 'multiply' }}
           />
         </div>
@@ -210,7 +213,8 @@ export default function HeroBanner() {
             width={280}
             height={360}
             priority={true}
-            sizes="(max-width:640px) 150px, (max-width:1024px) 150px, 280px"
+            quality={70}
+            sizes="(max-width: 640px) 120px, (max-width: 1024px) 150px, 280px"
             style={{ width: '100%', height: 'auto', objectFit: 'contain', objectPosition: 'bottom', mixBlendMode: 'multiply' }}
           />
         </div>

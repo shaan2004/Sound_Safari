@@ -83,9 +83,11 @@ export default function Navbar() {
           <Image
             src="/ssa_logo.png"
             alt="Sound Safari Academy Logo"
-            width={120}
-            height={120}
+            width={80}
+            height={100}
             priority
+            quality={70}
+            sizes="(max-width: 640px) 64px, 80px"
             className="w-auto h-16 sm:h-20 object-contain"
           />
         </Link>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import dbConnect from '@/lib/db';
 import { BlogPost } from '@/models/BlogPost';
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       description: article.metaDescription,
       publishedTime: new Date(article.publishDate).toISOString(),
       authors: ['Sound Safari Academy'],
-      images: [{ url: article.featuredImage || '/og-image.jpg', width: 1200, height: 630 }],
+      images: [{ url: article.featuredImage ? `/api/blog/image/${article.slug}.png` : '/og-image.jpg', width: 1200, height: 630 }],
     },
   };
 }
@@ -104,7 +105,14 @@ export default async function ArticlePage({ params }: { params: { slug: string }
 
         {article.featuredImage && (
           <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-3xl overflow-hidden mb-8 shadow-sm bg-gray-50">
-            <img src={article.featuredImage} alt={article.title} className="w-full h-full object-cover" />
+            <Image
+              src={`/api/blog/image/${article.slug}.png`}
+              alt={article.title}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 800px"
+              className="object-cover"
+            />
           </div>
         )}
 
